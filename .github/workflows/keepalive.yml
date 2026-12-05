@@ -1,0 +1,26 @@
+# Безкоштовний Supabase засинає після 7 днів без запитів.
+# Раз на 3 дні робимо один запит до бази через публічне API, щоб він не заснув.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"   # 06:17 UTC кожного третього дня місяця
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query applicants count
+        env:
+          URL: https://ydvvuckvlehvmxittbvr.supabase.co/rest/v1/applicants?select=game_user_id
+          KEY: sb_publishable_39gW1rVjlnyRzggTyP44SQ_SH3VuvTD  # публічний ключ сайту, не секрет
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" -D headers.txt \
+            -H "apikey: $KEY" -H "Prefer: count=exact" -H "Range: 0-0" "$URL")
+          echo "HTTP $code"
+          grep -i '^content-range' headers.txt || true
+          test "$code" = "200" -o "$code" = "206"
