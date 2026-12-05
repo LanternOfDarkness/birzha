@@ -25,11 +25,13 @@ async function route() {
 }
 
 async function loadDash() {
-  const [{ data: weeks }, { data: people }, { count: claims }] = await Promise.all([
+  const [{ data: weeks }, { data: people }, { count: claims }, { data: pairs }] = await Promise.all([
     sb.from("weekly_stats").select("week_start,data").order("week_start", { ascending: false }),
     sb.from("applicants").select("*").order("verified_at", { ascending: false }),
     sb.from("claims").select("id", { count: "exact", head: true }).gt("expires_at", new Date().toISOString()),
+    sb.from("matches").select("*, applicants(username, player_type)").order("week_start", { ascending: false }).order("prod", { ascending: false }),
   ]);
+  renderPairs(pairs ?? []);
 
   const ppl = people ?? [];
   $("k-members").textContent = ppl.length;
@@ -72,6 +74,35 @@ async function loadDash() {
       <td>${date(p.verified_at)}</td>
     </tr>`).join("") : `<tr><td colspan="9">Поки нікого</td></tr>`;
 }
+
+const PAIR_STATUS = { proposed: "запропоновано", done: "призначено", declined: "відмова" };
+
+function renderPairs(pairs) {
+  $("pairs").innerHTML = pairs.length ? pairs.map((m) => `
+    <tr>
+      <td>${date(m.week_start)}</td>
+      <td><a href="https://app.warera.io/user/${esc(m.game_user_id)}" target="_blank" rel="noopener">${esc(m.applicants?.username)}</a></td>
+      <td>${esc(TYPE_LABEL[m.applicants?.player_type] ?? "")}</td>
+      <td class="num">${esc(m.mgr_value)}</td>
+      <td><a href="https://app.warera.io/user/${esc(m.owner_id)}/companies" target="_blank" rel="noopener">${esc(m.owner_name)}</a> · ${esc(m.factory)}</td>
+      <td class="num">${esc(m.prod)}</td>
+      <td class="num">${fmt(m.gain_per_day)}</td>
+      <td class="num">${fmt(m.rate_per_hour)}</td>
+      <td><select data-week="${esc(m.week_start)}" data-user="${esc(m.game_user_id)}" aria-label="Стан пари">
+        ${Object.entries(PAIR_STATUS).map(([v, l]) => `<option value="${v}"${v === m.status ? " selected" : ""}>${l}</option>`).join("")}
+      </select></td>
+    </tr>`).join("") : `<tr><td colspan="9">Пар поки немає</td></tr>`;
+}
+
+$("pairs").addEventListener("change", async (e) => {
+  const s = e.target.closest("select");
+  if (!s) return;
+  s.disabled = true;
+  const { error } = await sb.from("matches").update({ status: s.value })
+    .eq("week_start", s.dataset.week).eq("game_user_id", s.dataset.user);
+  s.disabled = false;
+  if (error) { alert("Не вдалося зберегти: " + error.message); loadDash(); }
+});
 
 $("login").addEventListener("submit", async (e) => {
   e.preventDefault(); msg("");

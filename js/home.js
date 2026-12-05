@@ -37,5 +37,34 @@ async function loadMembers() {
   }
 }
 
+const MATCH_STATUS = { proposed: "запропоновано", done: "призначено", declined: "відмова" };
+
+async function loadMatches() {
+  const body = document.getElementById("matches-body");
+  try {
+    const r = await rest("matches?select=week_start,owner_id,owner_name,factory,status,applicants(game_user_id,username)&order=week_start.desc&limit=300");
+    if (!r.ok) throw new Error();
+    const all = await r.json();
+    const week = all[0]?.week_start;
+    const rows = all.filter((m) => m.week_start === week);
+    if (!rows.length) {
+      body.innerHTML = `<tr><td colspan="4">Пар поки немає: усі учасники вже на посадах. Нові пари з'являться після наступного скану.</td></tr>`;
+      return;
+    }
+    document.getElementById("matches-note").textContent +=
+      ` Скан ${new Date(week).toLocaleDateString("uk-UA")}.`;
+    body.innerHTML = rows.map((m) => `
+      <tr>
+        <td><a href="https://app.warera.io/user/${esc(m.applicants?.game_user_id)}" target="_blank" rel="noopener">${esc(m.applicants?.username)}</a></td>
+        <td><a href="https://app.warera.io/user/${esc(m.owner_id)}/companies" target="_blank" rel="noopener">${esc(m.owner_name)}</a></td>
+        <td>${esc(m.factory)}</td>
+        <td>${esc(MATCH_STATUS[m.status] ?? m.status)}</td>
+      </tr>`).join("");
+  } catch {
+    body.innerHTML = `<tr><td colspan="4">Не вдалося завантажити підбір. Оновіть сторінку.</td></tr>`;
+  }
+}
+
 loadCount().catch(() => {});
+loadMatches();
 loadMembers();
