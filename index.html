@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Національна біржа праці WarEra</title>
+<meta name="description" content="Біржа менеджерів для українських фабрик у WarEra: реєстрація за посиланням на профіль і підтвердження донатом.">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/logo-512.png" alt="">
+      <span>Національна<br>біржа праці</span>
+    </a>
+    <nav>
+      <a class="hide-sm" href="#how">Як це працює</a>
+      <a class="hide-sm" href="#members">Учасники</a>
+      <a href="register.html">Реєстрація</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Посада менеджера на українській фабриці</h1>
+      <p class="lead">Біржа зводить українських гравців-менеджерів із фабриками українців. Найсильніший менеджер іде на найсильнішу фабрику, гроші лишаються в країні.</p>
+      <div class="actions">
+        <a class="btn" href="register.html?role=manager">Стати менеджером</a>
+        <a class="btn" href="register.html?role=owner">Шукаю менеджера</a>
+        <a class="btn light" href="#how">Як це працює</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="count-members">–</b><span>учасників біржі</span></div>
+        <div class="stat"><b id="count-strong"></b><span>сильних фабрик без менеджера</span></div>
+        <div class="stat"><b id="count-ua"></b><span>менеджерів-українців</span></div>
+      </div>
+      <p class="note" id="scan-note"></p>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2>Як це працює</h2>
+      <p>Менеджер є лише на 13% фабрик громадян України, і більшість менеджерів — іноземці. Біржа заповнює порожні посади українцями.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Боєць</h3>
+          <p>Вкладає 3 очки в Management (рівень 2, приблизно −1% атаки) і стає менеджером за максимальною ставкою: ≈ +1,1 монети на день без витрат енергії. Раз на день натискає «турботу».</p>
+        </div>
+        <div class="card">
+          <h3>Власник фабрики</h3>
+          <p>Отримує менеджера, який додає +6% до виробітку і щастя працівникам. Навіть за максимальної ставки фабрика лишається в плюсі.</p>
+        </div>
+        <div class="card">
+          <h3>Досвідчений еко-менеджер</h3>
+          <p>Працює на одній із найсильніших фабрик за середньою ставкою.</p>
+        </div>
+        <div class="card">
+          <h3>Хто може зареєструватися</h3>
+          <p>Громадяни України. Менеджером — з 10 рівня, коли в грі відкривається ця посада.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="verify">
+    <div class="wrap">
+      <h2>Реєстрація за три кроки</h2>
+      <ol class="steps">
+        <li>Вставте посилання на свій профіль у грі. Сайт сам візьме нік, рівень і навички.</li>
+        <li>Оберіть роль і залиште Telegram для зв'язку. Telegram бачить лише адміністратор біржі.</li>
+        <li>Задонатьте державі Україна точну суму від 0,1 до 0,2 золота, яку покаже сайт. Так ми знаємо, що профіль ваш.</li>
+      </ol>
+      <p style="margin-top:20px"><a class="btn" href="register.html">Зареєструватися</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="members">
+    <div class="wrap">
+      <h2>Учасники</h2>
+      <p>Гравці, що підтвердили профіль донатом. Нові — згори.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Гравець</th><th>Рівень</th><th>Management</th><th>Тип</th><th>Роль</th></tr></thead>
+          <tbody id="members-body"><tr><td colspan="5">Завантаження…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Національна біржа праці</b><br>Ініціатива партії «Анімешна Солідарність» у WarEra.</div>
+    <div>Неофіційний ресурс гравців WarEra,<br>не пов'язаний із Державною службою зайнятості.</div>
+  </div>
+</footer>
+
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

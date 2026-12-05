@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реєстрація — Національна біржа праці WarEra</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/logo-512.png" alt="">
+      <span>Національна<br>біржа праці</span>
+    </a>
+    <nav>
+      <a class="hide-sm" href="./#how">Як це працює</a>
+      <a class="hide-sm" href="./#members">Учасники</a>
+      <a href="register.html">Реєстрація</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="max-width:720px; padding-top:40px">
+  <h1>Реєстрація на біржі</h1>
+  <p class="hint" style="margin-bottom:24px">Займе 2 хвилини і донат від 0,1 до 0,2 золота державі Україна.</p>
+
+  <!-- Крок 1: профіль -->
+  <form class="form-card" id="step-profile" novalidate>
+    <h3>1. Ваш профіль у грі</h3>
+    <div class="row">
+      <div>
+        <label for="profile">Посилання на профіль</label>
+        <input type="url" id="profile" placeholder="https://app.warera.io/user/…" autocomplete="off" required>
+      </div>
+      <button class="btn" type="submit" id="btn-preview">Перевірити</button>
+    </div>
+    <p class="hint">У грі відкрийте свій профіль і скопіюйте адресу сторінки з браузера.</p>
+    <div id="player"></div>
+    <p class="msg err" id="err-profile" role="alert" hidden></p>
+  </form>
+
+  <!-- Крок 2: роль і контакт -->
+  <form class="form-card" id="step-details" novalidate hidden>
+    <h3>2. Роль і контакт</h3>
+    <div class="field">
+      <label>Хто ви на біржі</label>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="role" value="manager"><span>Менеджер<small>шукаю посаду на фабриці</small></span></label>
+        <label class="choice"><input type="radio" name="role" value="owner"><span>Власник фабрики<small>шукаю менеджера</small></span></label>
+      </div>
+    </div>
+    <div class="field" id="rate-field">
+      <label for="rate">Мінімальна ставка</label>
+      <input type="number" id="rate" min="0" step="0.001" inputmode="decimal" placeholder="Необов'язково">
+      <p class="hint">Найнижча ставка в грі, на яку ви погодитесь.</p>
+    </div>
+    <div class="field">
+      <label for="telegram">Telegram</label>
+      <input type="text" id="telegram" placeholder="@нік" autocomplete="off">
+      <p class="hint">Для зв'язку щодо підбору. Бачить лише адміністратор біржі.</p>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="consent"> Погоджуюся, що мій нік, рівень, Management і роль будуть у публічному списку учасників.</label>
+    </div>
+    <button class="btn" type="submit" id="btn-register">Отримати суму донату</button>
+    <p class="msg err" id="err-details" role="alert" hidden></p>
+  </form>
+
+  <!-- Крок 3: донат -->
+  <section class="form-card" id="step-donate" hidden>
+    <h3>3. Підтвердьте профіль донатом</h3>
+    <p>Задонатьте державі <b>Україна</b> рівно</p>
+    <div class="amount" id="amount"></div>
+    <p>золота. Донат має прийти з профілю <b id="donate-nick"></b>. Так ми знаємо, що профіль ваш.</p>
+    <p class="hint" id="expires"></p>
+    <p style="margin-top:16px"><button class="btn" type="button" id="btn-check">Я задонатив — перевірити</button></p>
+    <p class="msg" id="msg-check" role="status" hidden></p>
+    <p class="hint" style="margin-top:16px"><a href="#" id="restart">Почати заново</a></p>
+  </section>
+
+  <!-- Готово -->
+  <section class="form-card" id="step-done" hidden>
+    <h3>Готово</h3>
+    <p class="msg ok" id="done-text"></p>
+    <p style="margin-top:16px"><a class="btn" href="./#members">До списку учасників</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Національна біржа праці</b><br>Ініціатива партії «Анімешна Солідарність» у WarEra.</div>
+    <div>Неофіційний ресурс гравців WarEra,<br>не пов'язаний із Державною службою зайнятості.</div>
+  </div>
+</footer>
+
+<script type="module" src="js/register.js"></script>
+</body>
+</html>
