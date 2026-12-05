@@ -24,6 +24,9 @@ async function loadCountry() {
       `За три доби в гру заходили ${fmt(s.active_citizens)} громадян України. ${fmt(s.idle_48h)} з них не працювали останні дві доби.`;
   $("now-note").textContent =
     `Дані з API гри на ${day}. Менеджерам-українцям власники платять ${fmt(s.pay_ua_per_day, 1)} монет на день.`;
+  if (s.wage_min != null)
+    $("now-note").textContent +=
+      ` Ринкова максимальна зарплата менеджера в грі: ${fmt(s.wage_min, 3)}–${fmt(s.wage_max, 3)} на годину.`;
   // Менеджери-українці в героблоці — зі свіжішого джерела.
   $("count-ua").textContent = fmt(s.managed_ua);
   $("scan-note").textContent =
@@ -62,6 +65,36 @@ async function loadMembers() {
   }
 }
 
+async function loadVacancies() {
+  const body = $("vac-body");
+  try {
+    const r = await rest("vacancies?select=*&order=max_wage.desc,rate_mgmt.desc");
+    if (!r.ok) throw new Error();
+    const all = await r.json();
+    const rows = all.filter((v) => v.owner_active);
+    if (all.length) {
+      const stale = all.length - rows.length;
+      $("vac-note").textContent += ` Дані на ${new Date(all[0].seen).toLocaleDateString("uk-UA")}.` +
+        (stale ? ` Ще ${stale} — від власників, які не заходили в гру понад три доби, їх не показуємо.` : "");
+    }
+    if (!rows.length) {
+      body.innerHTML = `<tr><td colspan="6">Відкритих вакансій зараз немає.</td></tr>`;
+      return;
+    }
+    body.innerHTML = rows.map((v) => `
+      <tr>
+        <td><a href="https://app.warera.io/user/${esc(v.owner_id)}/companies" target="_blank" rel="noopener">${esc(v.owner_name ?? "—")}</a></td>
+        <td>${esc(v.factory ?? "")}</td>
+        <td class="num">${fmt(v.rate_mgmt, 4)}</td>
+        <td class="num">${fmt(v.max_wage, 3)}</td>
+        <td class="num">${v.min_mgmt ?? "—"}</td>
+        <td>${v.ua_only ? "лише громадяни України" : "усі"}</td>
+      </tr>`).join("");
+  } catch {
+    body.innerHTML = `<tr><td colspan="6">Не вдалося завантажити вакансії. Оновіть сторінку.</td></tr>`;
+  }
+}
+
 const MATCH_STATUS = { proposed: "запропоновано", done: "призначено", declined: "відмова" };
 
 async function loadMatches() {
@@ -92,5 +125,6 @@ async function loadMatches() {
 
 loadCount().catch(() => {});
 loadCountry().catch(() => { $("now-note").textContent = "Не вдалося завантажити дані. Оновіть сторінку."; });
+loadVacancies();
 loadMatches();
 loadMembers();

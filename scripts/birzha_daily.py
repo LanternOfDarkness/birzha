@@ -7,6 +7,8 @@
    уже в запропонованого власника, стають «призначено».
 4. Знімок по країні → таблиця daily_stats (лише для адміна).
 
+   Вакансії менеджерів на фабриках без менеджера (managerOffer.getByCompanyId) → vacancies,
+   ринкова ставка менеджера (managerOffer.getWageStats); обидва методи недокументовані, дозвіл ldy 2026-12-05.
    Публічні цифри по країні → country_stats (блок «Україна зараз» на головній).
 
 Запуск лише локально, коли захочете оновити (ключі з D:/Projects/warera/.env, у GitHub їх немає).
@@ -113,14 +115,19 @@ def main():
     now = datetime.now(timezone.utc)
     hours = lambda s: (now - datetime.fromisoformat(s.replace("Z", "+00:00"))).total_seconds() / 3600 if s else 1e9
     active = worked = 0
+    lite = {}  # uid -> (нік, заходив за 72 год)
     for uid in (people[:limit] if limit else people):
-        dates = game("user.getUserLite", {"userId": uid}).get("dates") or {}
-        if hours(dates.get("lastConnectionAt")) <= 72:
+        u = game("user.getUserLite", {"userId": uid})
+        dates = u.get("dates") or {}
+        on = hours(dates.get("lastConnectionAt")) <= 72
+        lite[uid] = (u.get("username"), on)
+        if on:
             active += 1
             worked += hours(dates.get("lastWorkAt")) <= 48
     print(f"  активних {active}, працювали за 48 год {worked}, {time.time() - t0:.0f} с", flush=True)
     owners = people[:limit] if limit else people
     posts = []  # одна посада на менеджера
+    offers = []  # відкриті вакансії менеджера (managerOffer.getByCompanyId, дозвіл ldy 2026-12-05)
     n_comp = 0
     for i, uid in enumerate(owners, 1):
         for cid in companies(uid):
@@ -131,8 +138,12 @@ def main():
                               "wage": float(m.get("hourlyWage") or 0),
                               "value": int(round((m.get("productionBonusPercent") or 0) / 2)),
                               "inactive": bool(m.get("isInactive"))})
+            else:
+                o = game("managerOffer.getByCompanyId", {"companyId": cid})
+                if o:
+                    offers.append({"company": cid, "owner": o.get("user") or uid, "offer": o})
         if i % 25 == 0:
-            print(f"  {i}/{len(owners)} громадян, фабрик {n_comp}, менеджерів {len(posts)}, {time.time() - t0:.0f} с", flush=True)
+            print(f"  {i}/{len(owners)} громадян, фабрик {n_comp}, менеджерів {len(posts)}, вакансій {len(offers)}, {time.time() - t0:.0f} с", flush=True)
 
     ua_m = [p for p in posts if p["manager"] in ua]
     fo_m = [p for p in posts if p["manager"] not in ua]
@@ -143,8 +154,13 @@ def main():
         "inactive_managers": sum(p["inactive"] for p in posts),
         "pay_ua_per_day": round(sum(p["wage"] for p in ua_m) * 24, 1),
         "pay_foreign_per_day": round(sum(p["wage"] for p in fo_m) * 24, 1),
+        "vacancies": len(offers),
         "seconds": round(time.time() - t0),
     }
+    ws = game("managerOffer.getWageStats", {}) or {}
+    rng = ws.get("allowedRange") or {}
+    data.update({"wage_min": rng.get("min"), "wage_avg": rng.get("average"), "wage_max": rng.get("max"),
+                 "wage_top": ws.get("topOffer")})
     print(json.dumps(data, ensure_ascii=False))
     if test:
         print("(--owners: тест, у базу нічого не записано)")
@@ -191,9 +207,26 @@ def main():
     # Публічний знімок «Україна зараз» (лише цифри по країні).
     pub = {k: data[k] for k in ("citizens", "companies", "managed", "managed_ua", "managed_foreign",
                                 "inactive_managers", "pay_ua_per_day", "pay_foreign_per_day",
-                                "active_citizens", "worked_48h", "idle_48h")}
+                                "active_citizens", "worked_48h", "idle_48h",
+                                "vacancies", "wage_min", "wage_avg", "wage_max", "wage_top")}
     db("POST", "country_stats?on_conflict=day", {"day": day, **pub}, prefer="resolution=merge-duplicates")
-    print(f"Записано: учасників {len(apps)} (менеджерів {placed}), виконаних пар {done}, daily_stats[{day}]")
+    # Вакансії: список повністю замінюємо свіжим.
+    vac = []
+    for v in offers:
+        o, c = v["offer"], game("company.getById", {"companyId": v["company"]})
+        if v["owner"] not in lite:
+            u = game("user.getUserLite", {"userId": v["owner"]})
+            lite[v["owner"]] = (u.get("username"), hours((u.get("dates") or {}).get("lastConnectionAt")) <= 72)
+        name, on = lite[v["owner"]]
+        vac.append({"company_id": v["company"], "owner_id": v["owner"], "owner_name": name, "owner_active": on,
+                    "factory": c.get("name"), "item_code": c.get("itemCode"),
+                    "rate_mgmt": o.get("rateManagement") or 0, "max_wage": o.get("maxHourlyWage") or 0,
+                    "min_mgmt": o.get("minManagement"), "ua_only": o.get("citizenship") == UA,
+                    "posted_at": o.get("createdAt"), "seen": day})
+    db("DELETE", "vacancies?company_id=not.is.null")
+    if vac:
+        db("POST", "vacancies", vac)
+    print(f"Записано: учасників {len(apps)} (менеджерів {placed}), виконаних пар {done}, вакансій {len(vac)}, daily_stats[{day}]")
 
 
 if __name__ == "__main__":
