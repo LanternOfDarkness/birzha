@@ -14,15 +14,16 @@ async function loadCountry() {
   if (!s) throw new Error();
   const day = new Date(s.day).toLocaleDateString("uk-UA");
   const share = s.companies ? Math.round((100 * s.managed) / s.companies) + "%" : "–";
-  $("now-share").textContent = share;
   $("how-share").textContent = share;
+  $("now-idle").textContent = s.idle_48h == null ? "–" : fmt(s.idle_48h);
   $("now-ua").textContent = fmt(s.managed_ua);
   $("now-foreign").textContent = fmt(s.managed_foreign);
   $("now-pay").textContent = fmt(s.pay_foreign_per_day, 1);
-  $("now-lead").textContent =
-    `${fmt(s.citizens)} громадян України мають ${fmt(s.companies)} фабрик. Менеджер є на ${fmt(s.managed)} з них.`;
+  if (s.active_citizens != null)
+    $("now-lead").textContent =
+      `За три доби в гру заходили ${fmt(s.active_citizens)} громадян України. ${fmt(s.idle_48h)} з них не працювали останні дві доби.`;
   $("now-note").textContent =
-    `Дані з API гри на ${day}. Українцям-менеджерам власники платять ${fmt(s.pay_ua_per_day, 1)} монет на день.`;
+    `Дані з API гри на ${day}. Менеджерам-українцям власники платять ${fmt(s.pay_ua_per_day, 1)} монет на день.`;
   // Менеджери-українці в героблоці — зі свіжішого джерела.
   $("count-ua").textContent = fmt(s.managed_ua);
   $("scan-note").textContent =

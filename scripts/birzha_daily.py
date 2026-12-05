@@ -108,6 +108,17 @@ def main():
 
     people = citizens()
     ua = set(people)
+
+    # Активність: заходили за 72 год; з них працювали за 48 год (у будь-кого, зокрема в себе).
+    now = datetime.now(timezone.utc)
+    hours = lambda s: (now - datetime.fromisoformat(s.replace("Z", "+00:00"))).total_seconds() / 3600 if s else 1e9
+    active = worked = 0
+    for uid in (people[:limit] if limit else people):
+        dates = game("user.getUserLite", {"userId": uid}).get("dates") or {}
+        if hours(dates.get("lastConnectionAt")) <= 72:
+            active += 1
+            worked += hours(dates.get("lastWorkAt")) <= 48
+    print(f"  активних {active}, працювали за 48 год {worked}, {time.time() - t0:.0f} с", flush=True)
     owners = people[:limit] if limit else people
     posts = []  # одна посада на менеджера
     n_comp = 0
@@ -127,6 +138,7 @@ def main():
     fo_m = [p for p in posts if p["manager"] not in ua]
     data = {
         "citizens": len(people), "owners_scanned": len(owners), "companies": n_comp,
+        "active_citizens": active, "worked_48h": worked, "idle_48h": active - worked,
         "managed": len(posts), "managed_ua": len(ua_m), "managed_foreign": len(fo_m),
         "inactive_managers": sum(p["inactive"] for p in posts),
         "pay_ua_per_day": round(sum(p["wage"] for p in ua_m) * 24, 1),
@@ -178,7 +190,8 @@ def main():
     db("POST", "daily_stats?on_conflict=day", {"day": day, "data": data}, prefer="resolution=merge-duplicates")
     # Публічний знімок «Україна зараз» (лише цифри по країні).
     pub = {k: data[k] for k in ("citizens", "companies", "managed", "managed_ua", "managed_foreign",
-                                "inactive_managers", "pay_ua_per_day", "pay_foreign_per_day")}
+                                "inactive_managers", "pay_ua_per_day", "pay_foreign_per_day",
+                                "active_citizens", "worked_48h", "idle_48h")}
     db("POST", "country_stats?on_conflict=day", {"day": day, **pub}, prefer="resolution=merge-duplicates")
     print(f"Записано: учасників {len(apps)} (менеджерів {placed}), виконаних пар {done}, daily_stats[{day}]")
 
