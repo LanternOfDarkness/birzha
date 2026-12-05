@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Статистика — Національна біржа праці</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .admin-main { max-width: 1024px; padding-top: 32px; }
+  .admin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .admin-head h1 { margin: 0; }
+  .stats.four { grid-template-columns: repeat(4, 1fr); margin-bottom: 24px; }
+  .stat small { display: block; font-size: 13px; color: var(--muted); }
+  textarea { width: 100%; min-height: 260px; font: 14px/1.5 Consolas, monospace; padding: 12px; border: 1px solid #b9bfcc; border-radius: 8px; }
+  .admin-main section { margin-bottom: 32px; }
+  @media (max-width: 720px) { .stats.four { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/logo-512.png" alt="">
+      <span>Національна<br>біржа праці</span>
+    </a>
+    <nav><a href="./">На сайт</a></nav>
+  </div>
+</header>
+
+<main class="wrap admin-main">
+
+  <!-- Вхід -->
+  <form class="form-card" id="login" novalidate hidden style="max-width:480px">
+    <h3>Вхід для адміністратора</h3>
+    <div class="field">
+      <label for="email">Пошта</label>
+      <input type="text" id="email" autocomplete="username" inputmode="email">
+    </div>
+    <div class="field">
+      <label for="password">Пароль</label>
+      <input type="password" id="password" autocomplete="current-password" style="width:100%;min-height:44px;padding:10px 14px;font:inherit;border:1px solid #b9bfcc;border-radius:8px">
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn" type="submit">Увійти</button>
+      <button class="btn light" type="button" id="signup">Створити акаунт</button>
+    </div>
+    <p class="msg" id="login-msg" role="alert" hidden></p>
+  </form>
+
+  <!-- Не адмін -->
+  <section class="form-card" id="not-admin" hidden>
+    <h3>Акаунт не має прав адміністратора</h3>
+    <p>Id акаунта: <code id="uid"></code></p>
+    <p class="hint">Права видаються в базі (таблиця admins).</p>
+    <button class="btn light" type="button" id="logout2">Вийти</button>
+  </section>
+
+  <!-- Статистика -->
+  <div id="dash" hidden>
+    <div class="admin-head">
+      <h1>Статистика біржі</h1>
+      <button class="btn light" type="button" id="logout">Вийти</button>
+    </div>
+
+    <div class="stats four">
+      <div class="stat"><b id="k-members">–</b><span>учасників</span></div>
+      <div class="stat"><b id="k-managing">–</b><span>учасників-менеджерів</span></div>
+      <div class="stat"><b id="k-waiting">–</b><span>менеджерів без посади</span></div>
+      <div class="stat"><b id="k-claims">–</b><span>заявок чекають донату</span></div>
+    </div>
+
+    <section>
+      <h2>По тижнях</h2>
+      <p class="hint" style="margin-bottom:12px">Знімки з <code>python birzha_stats.py</code> після тижневого скану фабрик.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Скан</th><th>Учасників</th><th>Учасників-менеджерів</th><th>Їхній виграш/день</th>
+            <th>Фабрик із менеджером</th><th>Українців</th><th>Іноземців</th><th>Сильних без менеджера</th><th>За кордон/день</th>
+          </tr></thead>
+          <tbody id="weeks"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Чернетка статті</h2>
+      <p class="hint" style="margin-bottom:12px" id="article-week"></p>
+      <textarea id="article" readonly></textarea>
+      <p style="margin-top:12px"><button class="btn" type="button" id="copy">Скопіювати</button> <span class="hint" id="copied"></span></p>
+    </section>
+
+    <section>
+      <h2>Учасники</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Гравець</th><th>Тип</th><th>Роль</th><th>Mgmt</th><th>Telegram</th><th>Мін. ставка</th>
+            <th>Статус</th><th>Менеджер у</th><th>Prod</th><th>Зарплата/день</th><th>Підтверджено</th>
+          </tr></thead>
+          <tbody id="people"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
