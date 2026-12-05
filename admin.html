@@ -76,6 +76,20 @@
     </div>
 
     <section>
+      <h2>По днях</h2>
+      <p class="hint" style="margin-bottom:12px">Щоденне оновлення через API (GitHub Actions, 03:40 UTC): менеджери на всіх фабриках громадян України, включно з фабриками без працівників, тож цифри трохи інші, ніж у тижневому скані.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>День</th><th>Учасників-менеджерів</th><th>Їм/день</th><th>Менеджерів усього</th>
+            <th>Українців</th><th>Іноземців</th><th>Українцям/день</th><th>За кордон/день</th><th>Пар виконано</th>
+          </tr></thead>
+          <tbody id="days"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
       <h2>По тижнях</h2>
       <p class="hint" style="margin-bottom:12px">Знімки з <code>python birzha_stats.py</code> після тижневого скану фабрик.</p>
       <div class="table-wrap">

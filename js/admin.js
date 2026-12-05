@@ -25,12 +25,25 @@ async function route() {
 }
 
 async function loadDash() {
-  const [{ data: weeks }, { data: people }, { count: claims }, { data: pairs }] = await Promise.all([
+  const [{ data: weeks }, { data: people }, { count: claims }, { data: pairs }, { data: days }] = await Promise.all([
     sb.from("weekly_stats").select("week_start,data").order("week_start", { ascending: false }),
     sb.from("applicants").select("*").order("verified_at", { ascending: false }),
     sb.from("claims").select("id", { count: "exact", head: true }).gt("expires_at", new Date().toISOString()),
     sb.from("matches").select("*, applicants(username, player_type)").order("week_start", { ascending: false }).order("prod", { ascending: false }),
+    sb.from("daily_stats").select("day,data").order("day", { ascending: false }).limit(14),
   ]);
+  $("days").innerHTML = (days ?? []).length ? days.map(({ day, data: d }) => `
+    <tr>
+      <td>${date(day)}</td>
+      <td class="num">${d.members_managing ?? "—"}</td>
+      <td class="num">${fmt(d.members_pay_per_day)}</td>
+      <td class="num">${d.managed}</td>
+      <td class="num">${d.managed_ua}</td>
+      <td class="num">${d.managed_foreign}</td>
+      <td class="num">${fmt(d.pay_ua_per_day)}</td>
+      <td class="num">${fmt(d.pay_foreign_per_day)}</td>
+      <td class="num">${d.matches_done_today ?? 0}</td>
+    </tr>`).join("") : `<tr><td colspan="9">Ще немає щоденних знімків</td></tr>`;
   renderPairs(pairs ?? []);
 
   const ppl = people ?? [];
