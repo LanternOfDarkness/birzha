@@ -1,9 +1,33 @@
 import { rest, SCAN, TYPE_LABEL, esc } from "./config.js";
 
-document.getElementById("count-strong").textContent = SCAN.strongWithoutManager;
-document.getElementById("count-ua").textContent = SCAN.uaManagers;
-document.getElementById("scan-note").textContent =
-  `Фабрики й менеджери — за сканом ${SCAN.date}; учасники — наживо.`;
+const $ = (id) => document.getElementById(id);
+const fmt = (n, d = 0) => Number(n).toLocaleString("uk-UA", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+$("count-strong").textContent = SCAN.strongWithoutManager;
+$("count-ua").textContent = SCAN.uaManagers;
+$("scan-note").textContent = `Сильні фабрики й менеджери — за сканом ${SCAN.date}; учасники — наживо.`;
+
+async function loadCountry() {
+  const r = await rest("country_stats?select=*&order=day.desc&limit=1");
+  if (!r.ok) throw new Error();
+  const [s] = await r.json();
+  if (!s) throw new Error();
+  const day = new Date(s.day).toLocaleDateString("uk-UA");
+  const share = s.companies ? Math.round((100 * s.managed) / s.companies) + "%" : "–";
+  $("now-share").textContent = share;
+  $("how-share").textContent = share;
+  $("now-ua").textContent = fmt(s.managed_ua);
+  $("now-foreign").textContent = fmt(s.managed_foreign);
+  $("now-pay").textContent = fmt(s.pay_foreign_per_day, 1);
+  $("now-lead").textContent =
+    `${fmt(s.citizens)} громадян України мають ${fmt(s.companies)} фабрик. Менеджер є на ${fmt(s.managed)} з них.`;
+  $("now-note").textContent =
+    `Дані з API гри на ${day}. Українцям-менеджерам власники платять ${fmt(s.pay_ua_per_day, 1)} монет на день.`;
+  // Менеджери-українці в героблоці — зі свіжішого джерела.
+  $("count-ua").textContent = fmt(s.managed_ua);
+  $("scan-note").textContent =
+    `Сильні фабрики — за сканом ${SCAN.date}; менеджери — на ${day}; учасники — наживо.`;
+}
 
 async function loadCount() {
   const r = await rest("applicants?select=game_user_id", { Prefer: "count=exact", Range: "0-0" });
@@ -66,5 +90,6 @@ async function loadMatches() {
 }
 
 loadCount().catch(() => {});
+loadCountry().catch(() => { $("now-note").textContent = "Не вдалося завантажити дані. Оновіть сторінку."; });
 loadMatches();
 loadMembers();

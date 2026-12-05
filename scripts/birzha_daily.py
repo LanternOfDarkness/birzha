@@ -7,8 +7,10 @@
    уже в запропонованого власника, стають «призначено».
 4. Знімок по країні → таблиця daily_stats (лише для адміна).
 
-Ключі: змінні середовища WARERA_API_KEY і SUPABASE_SECRET_KEY (GitHub Actions)
-або файл .env у папці вище за репозиторій (локально). Ключі ніколи не друкуються.
+   Публічні цифри по країні → country_stats (блок «Україна зараз» на головній).
+
+Запуск лише локально, коли захочете оновити (ключі з D:\Projects\warera\.env, у GitHub їх немає).
+Ключі ніколи не друкуються.
 
     python scripts/birzha_daily.py              # повний прохід (~30 хв через ліміт 100 запитів/хв)
     python scripts/birzha_daily.py --owners 10  # перші 10 громадян, без запису (тест)
@@ -174,6 +176,10 @@ def main():
     data["members_pay_per_day"] = round(sum(by_mgr[a["game_user_id"]]["wage"] for a in apps if a["game_user_id"] in by_mgr) * 24, 2)
     data["matches_done_today"] = done
     db("POST", "daily_stats?on_conflict=day", {"day": day, "data": data}, prefer="resolution=merge-duplicates")
+    # Публічний знімок «Україна зараз» (лише цифри по країні).
+    pub = {k: data[k] for k in ("citizens", "companies", "managed", "managed_ua", "managed_foreign",
+                                "inactive_managers", "pay_ua_per_day", "pay_foreign_per_day")}
+    db("POST", "country_stats?on_conflict=day", {"day": day, **pub}, prefer="resolution=merge-duplicates")
     print(f"Записано: учасників {len(apps)} (менеджерів {placed}), виконаних пар {done}, daily_stats[{day}]")
 
 
