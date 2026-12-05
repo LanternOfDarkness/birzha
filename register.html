@@ -46,28 +46,20 @@
     <p class="msg err" id="err-profile" role="alert" hidden></p>
   </form>
 
-  <!-- Крок 2: роль і контакт -->
+  <!-- Крок 2: контакт -->
   <form class="form-card" id="step-details" novalidate hidden>
-    <h3>2. Роль і контакт</h3>
-    <div class="field">
-      <label>Хто ви на біржі</label>
-      <div class="choices">
-        <label class="choice"><input type="radio" name="role" value="manager"><span>Менеджер<small>шукаю посаду на фабриці</small></span></label>
-        <label class="choice"><input type="radio" name="role" value="owner"><span>Власник фабрики<small>шукаю менеджера</small></span></label>
-      </div>
-    </div>
-    <div class="field" id="rate-field">
-      <label for="rate">Мінімальна ставка</label>
-      <input type="number" id="rate" min="0" step="0.001" inputmode="decimal" placeholder="Необов'язково">
-      <p class="hint">Найнижча ставка в грі, на яку ви погодитесь.</p>
-    </div>
+    <h3>2. Контакт для зв'язку</h3>
+    <p class="hint" style="margin:0 0 16px">Обидва поля необов'язкові: якщо залишите порожніми, командування біржі напише вам у грі. Контакти бачить лише командування.</p>
     <div class="field">
       <label for="telegram">Telegram</label>
       <input type="text" id="telegram" placeholder="@нік" autocomplete="off">
-      <p class="hint">Для зв'язку щодо підбору. Бачить лише адміністратор біржі.</p>
     </div>
     <div class="field">
-      <label class="check"><input type="checkbox" id="consent"> Погоджуюся, що мій нік, рівень, Management і роль будуть у публічному списку учасників.</label>
+      <label for="discord">Discord</label>
+      <input type="text" id="discord" placeholder="нік" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="consent"> Погоджуюся, що мій нік, рівень, Management і тип білду будуть у публічному списку учасників.</label>
     </div>
     <button class="btn" type="submit" id="btn-register">Отримати суму донату</button>
     <p class="msg err" id="err-details" role="alert" hidden></p>

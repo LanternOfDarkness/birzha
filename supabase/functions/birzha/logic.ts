@@ -32,16 +32,12 @@ export function cleanTelegram(input: unknown): string | null {
   return "@" + s;
 }
 
-export function cleanRate(input: unknown): number | null {
-  if (input === null || input === undefined || input === "") return null;
-  const n = Number(input);
-  if (!Number.isFinite(n) || n < 0 || n > 1000) throw new UserError("Ставка має бути числом від 0");
-  return Math.round(n * 1000) / 1000;
-}
-
-export function cleanRole(input: unknown): "manager" | "owner" {
-  if (input === "manager" || input === "owner") return input;
-  throw new UserError("Оберіть роль: менеджер або власник фабрики");
+// Discord-нік: 2–32 символи, малі латинські літери, цифри, _ і крапка.
+export function cleanDiscord(input: unknown): string | null {
+  const s = String(input ?? "").trim().replace(/^@/, "").toLowerCase();
+  if (!s) return null;
+  if (!/^[a-z0-9_.]{2,32}$/.test(s)) throw new UserError("Discord: 2–32 латинських літер, цифр, _ або крапок");
+  return s;
 }
 
 type Fetch = typeof fetch;
@@ -83,9 +79,9 @@ export async function loadPlayer(fetchFn: Fetch, id: string, apiKey?: string): P
   return toPlayer(await trpc(fetchFn, "user.getUserById", { userId: id }, apiKey));
 }
 
-export function checkEligible(p: Player, role: "manager" | "owner") {
+export function checkEligible(p: Player) {
   if (p.country_id !== UA_COUNTRY) throw new UserError("Біржа поки приймає лише громадян України");
-  if (role === "manager" && p.level < MIN_MANAGER_LEVEL)
+  if (p.level < MIN_MANAGER_LEVEL)
     throw new UserError(`Посада менеджера відкривається з ${MIN_MANAGER_LEVEL} рівня, у вас ${p.level}`);
 }
 

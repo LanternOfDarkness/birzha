@@ -1,5 +1,5 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-import { SUPABASE_URL, PUBLISHABLE_KEY, TYPE_LABEL, ROLE_LABEL, esc } from "./config.js";
+import { SUPABASE_URL, PUBLISHABLE_KEY, TYPE_LABEL, esc } from "./config.js";
 
 const sb = createClient(SUPABASE_URL, PUBLISHABLE_KEY);
 const $ = (id) => document.getElementById(id);
@@ -34,7 +34,7 @@ async function loadDash() {
   const ppl = people ?? [];
   $("k-members").textContent = ppl.length;
   $("k-managing").textContent = ppl.filter((p) => p.mgr_owner_id).length;
-  $("k-waiting").textContent = ppl.filter((p) => p.role === "manager" && !p.mgr_owner_id).length;
+  $("k-waiting").textContent = ppl.filter((p) => !p.mgr_owner_id).length;
   $("k-claims").textContent = claims ?? "–";
 
   const w = weeks ?? [];
@@ -60,16 +60,17 @@ async function loadDash() {
     <tr>
       <td><a href="https://app.warera.io/user/${esc(p.game_user_id)}" target="_blank" rel="noopener">${esc(p.username)}</a> <span class="hint">${esc(p.level)} рів.</span></td>
       <td>${esc(TYPE_LABEL[p.player_type] ?? "")}</td>
-      <td>${esc(ROLE_LABEL[p.role] ?? "")}</td>
       <td class="num">${esc(p.management ?? "")}</td>
-      <td>${p.telegram ? `<a href="https://t.me/${esc(p.telegram.slice(1))}" target="_blank" rel="noopener">${esc(p.telegram)}</a>` : "—"}</td>
-      <td class="num">${fmt(p.min_rate)}</td>
+      <td>${[
+        p.telegram ? `TG <a href="https://t.me/${esc(p.telegram.slice(1))}" target="_blank" rel="noopener">${esc(p.telegram)}</a>` : "",
+        p.discord ? `DC ${esc(p.discord)}` : "",
+      ].filter(Boolean).join("<br>") || "у грі"}</td>
       <td>${esc(STATUS[p.status] ?? p.status)}</td>
       <td>${p.mgr_owner_id ? `<a href="https://app.warera.io/user/${esc(p.mgr_owner_id)}/companies" target="_blank" rel="noopener">${esc(p.mgr_owner_name)}</a> · ${esc(p.mgr_factory)}` : "—"}</td>
       <td class="num">${fmt(p.mgr_prod)}</td>
       <td class="num">${p.mgr_pay_per_hour != null ? fmt(Math.round(p.mgr_pay_per_hour * 24 * 100) / 100) : "—"}</td>
       <td>${date(p.verified_at)}</td>
-    </tr>`).join("") : `<tr><td colspan="11">Поки нікого</td></tr>`;
+    </tr>`).join("") : `<tr><td colspan="9">Поки нікого</td></tr>`;
 }
 
 $("login").addEventListener("submit", async (e) => {

@@ -1,10 +1,10 @@
 // Серверна функція біржі: POST з JSON {action, ...}.
-//   preview  {profile}                         → дані гравця з гри
-//   register {profile, role, min_rate, telegram} → нова заявка і сума донату
+//   preview  {profile}                    → дані гравця з гри (помилка, якщо вже на біржі чи не підходить)
+//   register {profile, telegram, discord} → нова заявка і сума донату
 //   check    {claim_id}                         → чи прийшов донат; якщо так, гравець підтверджений
 import { createClient } from "npm:@supabase/supabase-js@2";
 import {
-  checkEligible, cleanRate, cleanRole, cleanTelegram, findDonation, loadPlayer,
+  checkEligible, cleanDiscord, cleanTelegram, findDonation, loadPlayer,
   parseProfileId, pickAmount, UserError,
 } from "./logic.ts";
 
@@ -20,18 +20,27 @@ const CORS = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
+async function ensureNotRegistered(id: string) {
+  const { data, error } = await db.from("applicants").select("game_user_id").eq("game_user_id", id).maybeSingle();
+  if (error) throw error;
+  if (data) throw new UserError("Цей гравець уже зареєстрований на біржі");
+}
+
 async function preview(b: any) {
-  const p = await loadPlayer(fetch, parseProfileId(b.profile), API_KEY || undefined);
+  const id = parseProfileId(b.profile);
+  await ensureNotRegistered(id);
+  const p = await loadPlayer(fetch, id, API_KEY || undefined);
+  checkEligible(p);
   return { player: p };
 }
 
 async function register(b: any) {
   const id = parseProfileId(b.profile);
-  const role = cleanRole(b.role);
   const telegram = cleanTelegram(b.telegram);
-  const min_rate = cleanRate(b.min_rate);
+  const discord = cleanDiscord(b.discord);
+  await ensureNotRegistered(id);
   const player = await loadPlayer(fetch, id, API_KEY || undefined);
-  checkEligible(player, role);
+  checkEligible(player);
 
   await db.from("claims").delete().lt("expires_at", new Date().toISOString());
   const { data: open, error: e1 } = await db.from("claims").select("amount").eq("game_user_id", id);
@@ -40,7 +49,7 @@ async function register(b: any) {
   const amount = pickAmount((open ?? []).map((r) => Number(r.amount)));
 
   const { data: claim, error: e2 } = await db.from("claims")
-    .insert({ game_user_id: id, amount, role, min_rate, telegram })
+    .insert({ game_user_id: id, amount, telegram, discord })
     .select("id, amount, expires_at").single();
   if (e2) throw e2;
   return { claim_id: claim.id, amount: Number(claim.amount), expires_at: claim.expires_at, player };
@@ -56,14 +65,17 @@ async function check(b: any) {
   if (!don) return { verified: false };
 
   const player = await loadPlayer(fetch, claim.game_user_id, API_KEY);
-  const { data: old } = await db.from("applicants").select("status").eq("game_user_id", player.game_user_id).maybeSingle();
   const now = new Date().toISOString();
-  const { error: e3 } = await db.from("applicants").upsert({
+  // Повторна реєстрація заборонена: insert впаде, якщо гравець уже є.
+  const { error: e3 } = await db.from("applicants").insert({
     ...player,
-    role: claim.role, min_rate: claim.min_rate, telegram: claim.telegram,
-    status: old?.status === "placed" ? "placed" : "verified",
-    verified_at: now, refreshed_at: now,
+    telegram: claim.telegram, discord: claim.discord,
+    status: "verified", verified_at: now, refreshed_at: now,
   });
+  if (e3?.code === "23505") {
+    await db.from("claims").delete().eq("game_user_id", claim.game_user_id);
+    throw new UserError("Цей гравець уже зареєстрований на біржі");
+  }
   if (e3) throw e3;
   await db.from("claims").delete().eq("game_user_id", claim.game_user_id);
   return { verified: true, player };

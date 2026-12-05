@@ -1,6 +1,5 @@
 import { callFn, TYPE_LABEL, esc } from "./config.js";
 
-const UA = "6813b6d546e731854c7ac865";
 const STORE = "birzha_claim";
 const $ = (id) => document.getElementById(id);
 
@@ -19,19 +18,6 @@ async function busy(btn, label, fn) {
   try { return await fn(); } finally { btn.disabled = false; btn.textContent = old; }
 }
 
-// Роль із посилання на головній (?role=manager|owner).
-const roleParam = new URLSearchParams(location.search).get("role");
-if (roleParam) {
-  const r = document.querySelector(`input[name=role][value="${roleParam}"]`);
-  if (r) r.checked = true;
-}
-function syncRate() {
-  const role = document.querySelector("input[name=role]:checked")?.value;
-  show("rate-field", role !== "owner");
-}
-document.querySelectorAll("input[name=role]").forEach((r) => r.addEventListener("change", syncRate));
-syncRate();
-
 // Крок 1
 $("step-profile").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -49,7 +35,6 @@ $("step-profile").addEventListener("submit", async (e) => {
         <div><b>${esc(p.username)}</b>
         <div class="meta">Рівень ${esc(p.level)} · Management ${esc(p.management)} · ${esc(TYPE_LABEL[p.player_type] ?? "")}</div></div>
       </div>`;
-    if (p.country_id !== UA) return say("err-profile", "Біржа поки приймає лише громадян України.", "err");
     player = p;
     show("step-details");
     $("step-details").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -62,19 +47,14 @@ $("step-profile").addEventListener("submit", async (e) => {
 $("step-details").addEventListener("submit", async (e) => {
   e.preventDefault();
   say("err-details", "");
-  const role = document.querySelector("input[name=role]:checked")?.value;
   if (!player) return say("err-details", "Спершу перевірте профіль", "err");
-  if (!role) return say("err-details", "Оберіть роль", "err");
-  if (role === "manager" && player.level < 10)
-    return say("err-details", `Посада менеджера відкривається з 10 рівня, у вас ${player.level}.`, "err");
   if (!$("consent").checked) return say("err-details", "Потрібна згода на публічний список", "err");
   try {
     const res = await busy($("btn-register"), "Зачекайте…", () => callFn({
       action: "register",
       profile: player.game_user_id,
-      role,
-      min_rate: role === "manager" ? $("rate").value : "",
       telegram: $("telegram").value,
+      discord: $("discord").value,
     }));
     const claim = { id: res.claim_id, amount: res.amount, expires_at: res.expires_at, nick: res.player.username };
     localStorage.setItem(STORE, JSON.stringify(claim));

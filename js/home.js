@@ -1,4 +1,4 @@
-import { rest, SCAN, TYPE_LABEL, ROLE_LABEL, esc } from "./config.js";
+import { rest, SCAN, TYPE_LABEL, esc } from "./config.js";
 
 document.getElementById("count-strong").textContent = SCAN.strongWithoutManager;
 document.getElementById("count-ua").textContent = SCAN.uaManagers;
@@ -14,11 +14,11 @@ async function loadCount() {
 async function loadMembers() {
   const body = document.getElementById("members-body");
   try {
-    const r = await rest("applicants?select=game_user_id,username,avatar_url,level,management,player_type,role,mgr_owner_id,mgr_owner_name,mgr_factory&order=verified_at.desc&limit=50");
+    const r = await rest("applicants?select=game_user_id,username,avatar_url,level,management,player_type,mgr_owner_id,mgr_owner_name,mgr_factory&order=verified_at.desc&limit=50");
     if (!r.ok) throw new Error();
     const rows = await r.json();
     if (!rows.length) {
-      body.innerHTML = `<tr><td colspan="6">Поки нікого. <a href="register.html">Станьте першим</a>.</td></tr>`;
+      body.innerHTML = `<tr><td colspan="5">Поки нікого. <a href="register.html">Станьте першим</a>.</td></tr>`;
       return;
     }
     body.innerHTML = rows.map((p) => `
@@ -28,13 +28,12 @@ async function loadMembers() {
         <td class="num">${esc(p.level)}</td>
         <td class="num">${esc(p.management ?? "")}</td>
         <td>${esc(TYPE_LABEL[p.player_type] ?? "")}</td>
-        <td>${esc(ROLE_LABEL[p.role] ?? "")}</td>
         <td>${p.mgr_owner_id
           ? `<a href="https://app.warera.io/user/${esc(p.mgr_owner_id)}/companies" target="_blank" rel="noopener">${esc(p.mgr_owner_name)}</a> · ${esc(p.mgr_factory)}`
           : "—"}</td>
       </tr>`).join("");
   } catch {
-    body.innerHTML = `<tr><td colspan="6">Не вдалося завантажити список. Оновіть сторінку.</td></tr>`;
+    body.innerHTML = `<tr><td colspan="5">Не вдалося завантажити список. Оновіть сторінку.</td></tr>`;
   }
 }
 
