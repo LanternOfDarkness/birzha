@@ -1,0 +1,2117 @@
+{
+ "updated": "2026-12-09",
+ "posts_date": "2026-12-09",
+ "prod_date": "2026-12-01",
+ "owners": 68,
+ "owners_skipped": 18,
+ "managers_unknown": 82,
+ "managers": 215,
+ "min_step": 0.1,
+ "owners_to_fix": 55,
+ "moves": 122,
+ "now": 402.5,
+ "best": 471.6,
+ "gain": 67.52,
+ "gain_theory": 69.11,
+ "vpp": {
+  "ammo": 0.1021,
+  "bread": 0.079,
+  "coca": 0.0995,
+  "cocain": 0.0739,
+  "concrete": 0.0899,
+  "cookedFish": 0.1013,
+  "fish": 0.0997,
+  "grain": 0.0706,
+  "heavyAmmo": 0.0869,
+  "iron": 0.0906,
+  "lead": 0.1023,
+  "lightAmmo": 0.1043,
+  "limestone": 0.1044,
+  "livestock": 0.0782,
+  "oil": 0.076,
+  "paper": 0.0995,
+  "petroleum": 0.0916,
+  "steak": 0.0883,
+  "steel": 0.0986,
+  "wood": 0.0965
+ },
+ "rows": [
+  {
+   "owner": "Kozachock",
+   "owner_id": "6910bc5e662e1b3015a5bcfc",
+   "factories": 13,
+   "managers": 2,
+   "now": 6.12,
+   "best": 10.18,
+   "gain": 4.06,
+   "moves": [
+    {
+     "manager": "ldy",
+     "pct": 22,
+     "from": "(0_0)",
+     "from_item": "steel",
+     "from_prod": 20,
+     "to": "._.",
+     "to_item": "steel",
+     "to_prod": 40,
+     "gain": 2.6
+    },
+    {
+     "manager": "Fainycs",
+     "pct": 22,
+     "from": "'_'",
+     "from_item": "steel",
+     "from_prod": 27,
+     "to": "0_0",
+     "to_item": "wood",
+     "to_prod": 39,
+     "gain": 1.45
+    }
+   ]
+  },
+  {
+   "owner": "Blight_Fox",
+   "owner_id": "69addbdf618b3d609ed12977",
+   "factories": 7,
+   "managers": 4,
+   "now": 9.18,
+   "best": 12.84,
+   "gain": 3.54,
+   "moves": [
+    {
+     "manager": "Lio",
+     "pct": 22,
+     "from": "Donbas Iron corp.",
+     "from_item": "iron",
+     "from_prod": 21,
+     "to": "Azovsteel",
+     "to_item": "steel",
+     "to_prod": 38,
+     "gain": 2.44
+    },
+    {
+     "manager": "spid_o_rakis",
+     "pct": 22,
+     "from": "Toxic mine",
+     "from_item": "lead",
+     "from_prod": 22,
+     "to": "Kiyv Arsenal",
+     "to_item": "ammo",
+     "to_prod": 32,
+     "gain": 1.34
+    },
+    {
+     "manager": "RokoDz21",
+     "pct": 4,
+     "from": "Kiyv Arsenal",
+     "from_item": "ammo",
+     "from_prod": 32,
+     "to": "Toxic mine",
+     "to_item": "lead",
+     "to_prod": 22,
+     "gain": -0.24
+    }
+   ]
+  },
+  {
+   "owner": "Kutilko",
+   "owner_id": "69af1b2d7972e334e39f77ad",
+   "factories": 11,
+   "managers": 3,
+   "now": 4.53,
+   "best": 7.95,
+   "gain": 3.42,
+   "moves": [
+    {
+     "manager": "JonZiell",
+     "pct": 12,
+     "from": "Hard steel",
+     "from_item": "coca",
+     "from_prod": 29,
+     "to": "My steel",
+     "to_item": "steel",
+     "to_prod": 38,
+     "gain": 0.62
+    },
+    {
+     "manager": "peace_tato",
+     "pct": 12,
+     "from": "new Steel",
+     "from_item": "lead",
+     "from_prod": 17,
+     "to": "Lead",
+     "to_item": "steel",
+     "to_prod": 42,
+     "gain": 1.73
+    },
+    {
+     "manager": "h8lge",
+     "pct": 10,
+     "from": "lron",
+     "from_item": "iron",
+     "from_prod": 22,
+     "to": "Beton",
+     "to_item": "concrete",
+     "to_prod": 42,
+     "gain": 1.07
+    }
+   ]
+  },
+  {
+   "owner": "RTM",
+   "owner_id": "6908fac41432e06629348a98",
+   "factories": 11,
+   "managers": 1,
+   "now": 1.56,
+   "best": 4.85,
+   "gain": 3.29,
+   "moves": [
+    {
+     "manager": "nambroz",
+     "pct": 22,
+     "from": "RTM Azovstal",
+     "from_item": "steel",
+     "from_prod": 12,
+     "to": "DniproMash",
+     "to_item": "ammo",
+     "to_prod": 36,
+     "gain": 3.29
+    }
+   ]
+  },
+  {
+   "owner": "HexBug",
+   "owner_id": "69ae9cecc5949dae6bdcd475",
+   "factories": 13,
+   "managers": 2,
+   "now": 5.24,
+   "best": 8.38,
+   "gain": 3.14,
+   "moves": [
+    {
+     "manager": "pro777",
+     "pct": 16,
+     "from": "Fish Inc",
+     "from_item": "fish",
+     "from_prod": 26,
+     "to": "Extra lead",
+     "to_item": "lead",
+     "to_prod": 35,
+     "gain": 0.95
+    },
+    {
+     "manager": "senya",
+     "pct": 22,
+     "from": "Boom Inc",
+     "from_item": "lightAmmo",
+     "from_prod": 20,
+     "to": "SteelMill Inc",
+     "to_item": "steel",
+     "to_prod": 38,
+     "gain": 2.19
+    }
+   ]
+  },
+  {
+   "owner": "Dopytlyvyi",
+   "owner_id": "697c8cc3e8e4d9fac4956c25",
+   "factories": 12,
+   "managers": 12,
+   "now": 21.02,
+   "best": 24.11,
+   "gain": 3.09,
+   "moves": [
+    {
+     "manager": "Shkarpetok",
+     "pct": 22,
+     "from": "Vapniak",
+     "from_item": "steel",
+     "from_prod": 24,
+     "to": "Svynets'",
+     "to_item": "iron",
+     "to_prod": 33,
+     "gain": 0.82
+    },
+    {
+     "manager": "Torpin",
+     "pct": 22,
+     "from": "Zerno",
+     "from_item": "steel",
+     "from_prod": 26,
+     "to": "Pal'ne",
+     "to_item": "iron",
+     "to_prod": 31,
+     "gain": 0.32
+    },
+    {
+     "manager": "mojibake",
+     "pct": 6,
+     "from": "Svynets'",
+     "from_item": "iron",
+     "from_prod": 33,
+     "to": "Vapniak",
+     "to_item": "steel",
+     "to_prod": 24,
+     "gain": -0.22
+    },
+    {
+     "manager": "Wolverine",
+     "pct": 22,
+     "from": "Lekhki Naboyi",
+     "from_item": "iron",
+     "from_prod": 25,
+     "to": "Nafta",
+     "to_item": "iron",
+     "to_prod": 51,
+     "gain": 3.11
+    },
+    {
+     "manager": "Lost_Refugee",
+     "pct": 6,
+     "from": "Nafta",
+     "from_item": "iron",
+     "from_prod": 51,
+     "to": "Lekhki Naboyi",
+     "to_item": "iron",
+     "to_prod": 25,
+     "gain": -0.85
+    },
+    {
+     "manager": "Vovkulaka",
+     "pct": 6,
+     "from": "Pal'ne",
+     "from_item": "iron",
+     "from_prod": 31,
+     "to": "Zerno",
+     "to_item": "steel",
+     "to_prod": 26,
+     "gain": -0.09
+    }
+   ]
+  },
+  {
+   "owner": "menial",
+   "owner_id": "69aafc0b5f0eac1a1e7a9f57",
+   "factories": 9,
+   "managers": 4,
+   "now": 5.49,
+   "best": 8.29,
+   "gain": 2.76,
+   "moves": [
+    {
+     "manager": "Komunike",
+     "pct": 16,
+     "from": "deez bars",
+     "from_item": "cookedFish",
+     "from_prod": 17,
+     "to": "deez rocks",
+     "to_item": "fish",
+     "to_prod": 25,
+     "gain": 0.74
+    },
+    {
+     "manager": "user_Q93TJ7",
+     "pct": 2,
+     "from": "deez rocks",
+     "from_item": "fish",
+     "from_prod": 25,
+     "to": "deez bars",
+     "to_item": "cookedFish",
+     "to_prod": 17,
+     "gain": -0.09
+    },
+    {
+     "manager": "Drohobych",
+     "pct": 22,
+     "from": "meat and stuff",
+     "from_item": "lightAmmo",
+     "from_prod": 20,
+     "to": "deez ingots",
+     "to_item": "fish",
+     "to_prod": 37,
+     "gain": 2.11
+    }
+   ]
+  },
+  {
+   "owner": "Vredniy",
+   "owner_id": "69dabb0b08b7bb6497977578",
+   "factories": 12,
+   "managers": 2,
+   "now": 6.76,
+   "best": 9.53,
+   "gain": 2.76,
+   "moves": [
+    {
+     "manager": "yob_ua",
+     "pct": 8,
+     "from": "Paradise Assembly",
+     "from_item": "cookedFish",
+     "from_prod": 40,
+     "to": "Virgin Sins Works",
+     "to_item": "wood",
+     "to_prod": 51,
+     "gain": 0.42
+    },
+    {
+     "manager": "hopecounty",
+     "pct": 22,
+     "from": "Heavy Sugar Inc.",
+     "from_item": "lightAmmo",
+     "from_prod": 35,
+     "to": "Jaki Bydlo Bar",
+     "to_item": "limestone",
+     "to_prod": 52,
+     "gain": 2.35
+    }
+   ]
+  },
+  {
+   "owner": "IDKWhatNameToPick",
+   "owner_id": "6a328ef52717a3eb7443c421",
+   "factories": 12,
+   "managers": 3,
+   "now": 10.03,
+   "best": 12.52,
+   "gain": 2.49,
+   "moves": [
+    {
+     "manager": "Polarctr",
+     "pct": 20,
+     "from": "Naftoutvorennya",
+     "from_item": "petroleum",
+     "from_prod": 32,
+     "to": "Kamin'chyk",
+     "to_item": "limestone",
+     "to_prod": 46,
+     "gain": 2.25
+    },
+    {
+     "manager": "LHPixel",
+     "pct": 14,
+     "from": "Smazhen'chyk",
+     "from_item": "cookedFish",
+     "from_prod": 36,
+     "to": "Rybka",
+     "to_item": "fish",
+     "to_prod": 48,
+     "gain": 0.95
+    },
+    {
+     "manager": "picidz",
+     "pct": 12,
+     "from": "Rybka",
+     "from_item": "fish",
+     "from_prod": 48,
+     "to": "Pal'ne",
+     "to_item": "oil",
+     "to_prod": 50,
+     "gain": -0.71
+    }
+   ]
+  },
+  {
+   "owner": "A_Bee",
+   "owner_id": "69ae103e44d829344025ea94",
+   "factories": 13,
+   "managers": 13,
+   "now": 26.18,
+   "best": 28.67,
+   "gain": 2.32,
+   "moves": [
+    {
+     "manager": "Bang",
+     "pct": 6,
+     "from": "AAA Hive",
+     "from_item": "fish",
+     "from_prod": 38,
+     "to": "Bee Hive",
+     "to_item": "lead",
+     "to_prod": 21,
+     "gain": -0.59
+    },
+    {
+     "manager": "FKSpacemao",
+     "pct": 8,
+     "from": "Bee Hive",
+     "from_item": "lead",
+     "from_prod": 21,
+     "to": "AAA Hive",
+     "to_item": "fish",
+     "to_prod": 38,
+     "gain": 0.79
+    },
+    {
+     "manager": "Monder",
+     "pct": 6,
+     "from": "Sea Hive",
+     "from_item": "lead",
+     "from_prod": 42,
+     "to": "H-h-h-hive",
+     "to_item": "ammo",
+     "to_prod": 30,
+     "gain": -0.44
+    },
+    {
+     "manager": "Vizz",
+     "pct": 6,
+     "from": "D Hive",
+     "from_item": "steel",
+     "from_prod": 49,
+     "to": "E-hive",
+     "to_item": "lightAmmo",
+     "to_prod": 31,
+     "gain": -0.58
+    },
+    {
+     "manager": "se1we",
+     "pct": 22,
+     "from": "E-hive",
+     "from_item": "lightAmmo",
+     "from_prod": 31,
+     "to": "D Hive",
+     "to_item": "steel",
+     "to_prod": 49,
+     "gain": 2.11
+    },
+    {
+     "manager": "Bayrem",
+     "pct": 14,
+     "from": "G hive",
+     "from_item": "ammo",
+     "from_prod": 36,
+     "to": "Sea Hive",
+     "to_item": "lead",
+     "to_prod": 42,
+     "gain": 0.52
+    },
+    {
+     "manager": "user_PET3KQ",
+     "pct": 10,
+     "from": "H-h-h-hive",
+     "from_item": "ammo",
+     "from_prod": 30,
+     "to": "G hive",
+     "to_item": "ammo",
+     "to_prod": 36,
+     "gain": 0.37
+    },
+    {
+     "manager": "Abdo13",
+     "pct": 12,
+     "from": "I am hive",
+     "from_item": "ammo",
+     "from_prod": 34,
+     "to": "Jeez hive",
+     "to_item": "lead",
+     "to_prod": 46,
+     "gain": 0.89
+    },
+    {
+     "manager": "user_WOCPKK",
+     "pct": 10,
+     "from": "Jeez hive",
+     "from_item": "lead",
+     "from_prod": 46,
+     "to": "I am hive",
+     "to_item": "ammo",
+     "to_prod": 34,
+     "gain": -0.74
+    }
+   ]
+  },
+  {
+   "owner": "Makhnolfo",
+   "owner_id": "693b37205669127e9db30190",
+   "factories": 12,
+   "managers": 4,
+   "now": 8.7,
+   "best": 10.68,
+   "gain": 1.98,
+   "moves": [
+    {
+     "manager": "Yokomi",
+     "pct": 6,
+     "from": "CaveDefenders",
+     "from_item": "iron",
+     "from_prod": 55,
+     "to": "MetalGear Co.",
+     "to_item": "iron",
+     "to_prod": 39,
+     "gain": -0.52
+    },
+    {
+     "manager": "Deny7",
+     "pct": 6,
+     "from": "BlackHole",
+     "from_item": "iron",
+     "from_prod": 22,
+     "to": "Best Metal Quality",
+     "to_item": "iron",
+     "to_prod": 40,
+     "gain": 0.59
+    },
+    {
+     "manager": "PROZORIY",
+     "pct": 22,
+     "from": "MetalGear Co.",
+     "from_item": "iron",
+     "from_prod": 39,
+     "to": "CaveDefenders",
+     "to_item": "iron",
+     "to_prod": 55,
+     "gain": 1.91
+    }
+   ]
+  },
+  {
+   "owner": "Krendel",
+   "owner_id": "69e756df7f69424e5944d3c9",
+   "factories": 11,
+   "managers": 7,
+   "now": 14.99,
+   "best": 16.86,
+   "gain": 1.77,
+   "moves": [
+    {
+     "manager": "BokiHD",
+     "pct": 22,
+     "from": "Vyshenka",
+     "from_item": "iron",
+     "from_prod": 24,
+     "to": "Sunychka",
+     "to_item": "limestone",
+     "to_prod": 38,
+     "gain": 2.37
+    },
+    {
+     "manager": "Gregori2835",
+     "pct": 8,
+     "from": "Sunychka",
+     "from_item": "limestone",
+     "from_prod": 38,
+     "to": "Tzukerka",
+     "to_item": "iron",
+     "to_prod": 30,
+     "gain": -0.6
+    }
+   ]
+  },
+  {
+   "owner": "user_garbuz",
+   "owner_id": "6a0f7bd4e5790b6c31576669",
+   "factories": 8,
+   "managers": 2,
+   "now": 5.5,
+   "best": 7.14,
+   "gain": 1.64,
+   "moves": [
+    {
+     "manager": "Modwyn",
+     "pct": 22,
+     "from": "ORE1",
+     "from_item": "iron",
+     "from_prod": 27,
+     "to": "COWs1539",
+     "to_item": "fish",
+     "to_prod": 36,
+     "gain": 1.51
+    },
+    {
+     "manager": "TheLoopA",
+     "pct": 12,
+     "from": "Rails1",
+     "from_item": "steel",
+     "from_prod": 32,
+     "to": "V1 ammo0172",
+     "to_item": "lightAmmo",
+     "to_prod": 32,
+     "gain": 0.13
+    }
+   ]
+  },
+  {
+   "owner": "WakeUpKAI_exe",
+   "owner_id": "69620133dab63fd6cca6d743",
+   "factories": 12,
+   "managers": 2,
+   "now": 11.43,
+   "best": 13.05,
+   "gain": 1.62,
+   "moves": [
+    {
+     "manager": "SummuS",
+     "pct": 22,
+     "from": "3",
+     "from_item": "iron",
+     "from_prod": 44,
+     "to": "6",
+     "to_item": "wood",
+     "to_prod": 54,
+     "gain": 1.62
+    }
+   ]
+  },
+  {
+   "owner": "Karatel",
+   "owner_id": "691627b97ff9485b8dfd33b5",
+   "factories": 13,
+   "managers": 4,
+   "now": 11.64,
+   "best": 13.21,
+   "gain": 1.52,
+   "moves": [
+    {
+     "manager": "Voreven",
+     "pct": 14,
+     "from": "UA1",
+     "from_item": "lead",
+     "from_prod": 49,
+     "to": "UA6",
+     "to_item": "cookedFish",
+     "to_prod": 38,
+     "gain": -0.97
+    },
+    {
+     "manager": "Riht",
+     "pct": 22,
+     "from": "UA6",
+     "from_item": "cookedFish",
+     "from_prod": 38,
+     "to": "UA1",
+     "to_item": "lead",
+     "to_prod": 49,
+     "gain": 1.53
+    },
+    {
+     "manager": "HURRICANE",
+     "pct": 8,
+     "from": "UA10",
+     "from_item": "petroleum",
+     "from_prod": 24,
+     "to": "UA4",
+     "to_item": "coca",
+     "to_prod": 40,
+     "gain": 0.86
+    },
+    {
+     "manager": "Klimat",
+     "pct": 6,
+     "from": "UA11",
+     "from_item": "fish",
+     "from_prod": 36,
+     "to": "UA12",
+     "to_item": "coca",
+     "to_prod": 39,
+     "gain": 0.11
+    }
+   ]
+  },
+  {
+   "owner": "V0rch4",
+   "owner_id": "69ac4bcf216038ca23ece1fd",
+   "factories": 12,
+   "managers": 4,
+   "now": 14.9,
+   "best": 16.39,
+   "gain": 1.49,
+   "moves": [
+    {
+     "manager": "Mr3_chamtouri",
+     "pct": 14,
+     "from": "Mental Asylum",
+     "from_item": "lightAmmo",
+     "from_prod": 38,
+     "to": "Dead Trees",
+     "to_item": "paper",
+     "to_prod": 45,
+     "gain": 0.43
+    },
+    {
+     "manager": "Hunterdz",
+     "pct": 8,
+     "from": "Shiny Rock Delivery",
+     "from_item": "lead",
+     "from_prod": 35,
+     "to": "Mental Asylum",
+     "to_item": "lightAmmo",
+     "to_prod": 38,
+     "gain": 0.18
+    },
+    {
+     "manager": "b_A",
+     "pct": 14,
+     "from": "Red Herring",
+     "from_item": "fish",
+     "from_prod": 37,
+     "to": "Angry Beavers",
+     "to_item": "wood",
+     "to_prod": 49,
+     "gain": 0.87
+    }
+   ]
+  },
+  {
+   "owner": "Rostiko",
+   "owner_id": "69d63caa324b286d26078349",
+   "factories": 12,
+   "managers": 2,
+   "now": 5.2,
+   "best": 6.68,
+   "gain": 1.48,
+   "moves": [
+    {
+     "manager": "STRK",
+     "pct": 22,
+     "from": "11",
+     "from_item": "fish",
+     "from_prod": 32,
+     "to": "Pond",
+     "to_item": "coca",
+     "to_prod": 40,
+     "gain": 1.04
+    },
+    {
+     "manager": "GANBOY",
+     "pct": 6,
+     "from": "F00",
+     "from_item": "lead",
+     "from_prod": 27,
+     "to": "F2",
+     "to_item": "lightAmmo",
+     "to_prod": 38,
+     "gain": 0.43
+    }
+   ]
+  },
+  {
+   "owner": "Sstorm_Shadow",
+   "owner_id": "686171897e2427d535e30814",
+   "factories": 13,
+   "managers": 4,
+   "now": 16.55,
+   "best": 17.99,
+   "gain": 1.44,
+   "moves": [
+    {
+     "manager": "Codalin",
+     "pct": 10,
+     "from": "Factory 9",
+     "from_item": "limestone",
+     "from_prod": 38,
+     "to": "Factory 8",
+     "to_item": "limestone",
+     "to_prod": 40,
+     "gain": 0.13
+    },
+    {
+     "manager": "gajah_diet",
+     "pct": 14,
+     "from": "Factory 5",
+     "from_item": "limestone",
+     "from_prod": 28,
+     "to": "Factory 10",
+     "to_item": "limestone",
+     "to_prod": 43,
+     "gain": 1.32
+    }
+   ]
+  },
+  {
+   "owner": "Azazazer",
+   "owner_id": "69aaea6a216038ca23fa2949",
+   "factories": 9,
+   "managers": 6,
+   "now": 15.48,
+   "best": 17.0,
+   "gain": 1.43,
+   "moves": [
+    {
+     "manager": "Chajara_22",
+     "pct": 12,
+     "from": "MEGA Fish",
+     "from_item": "cookedFish",
+     "from_prod": 42,
+     "to": "7",
+     "to_item": "lightAmmo",
+     "to_prod": 56,
+     "gain": 1.14
+    },
+    {
+     "manager": "user_RCO72L",
+     "pct": 8,
+     "from": "Deep Rock Mine",
+     "from_item": "lead",
+     "from_prod": 27,
+     "to": "AutisMus",
+     "to_item": "cookedFish",
+     "to_prod": 45,
+     "gain": 0.86
+    },
+    {
+     "manager": "TheLastGuardian",
+     "pct": 6,
+     "from": "7",
+     "from_item": "lightAmmo",
+     "from_prod": 56,
+     "to": "MEGA Fish",
+     "to_item": "cookedFish",
+     "to_prod": 42,
+     "gain": -0.57
+    }
+   ]
+  },
+  {
+   "owner": "RioM",
+   "owner_id": "69d6d1eb4336cd270afaad25",
+   "factories": 10,
+   "managers": 5,
+   "now": 5.16,
+   "best": 6.62,
+   "gain": 1.43,
+   "moves": [
+    {
+     "manager": "Argu",
+     "pct": 4,
+     "from": "TobaCo",
+     "from_item": "coca",
+     "from_prod": 15,
+     "to": "Darnytsia",
+     "to_item": "cocain",
+     "to_prod": 28,
+     "gain": 0.14
+    },
+    {
+     "manager": "TecunUman",
+     "pct": 6,
+     "from": "Darnytsia",
+     "from_item": "cocain",
+     "from_prod": 28,
+     "to": "ZaLizo2.0",
+     "to_item": "cookedFish",
+     "to_prod": 31,
+     "gain": 0.39
+    },
+    {
+     "manager": "ALI-AL_JABERY",
+     "pct": 10,
+     "from": "StaL",
+     "from_item": "steel",
+     "from_prod": 20,
+     "to": "SviNets2.0",
+     "to_item": "lead",
+     "to_prod": 34,
+     "gain": 0.9
+    }
+   ]
+  },
+  {
+   "owner": "Delvig",
+   "owner_id": "6908be7e4392f523639c35ba",
+   "factories": 6,
+   "managers": 6,
+   "now": 6.42,
+   "best": 7.74,
+   "gain": 1.25,
+   "moves": [
+    {
+     "manager": "Sargento_Funes",
+     "pct": 10,
+     "from": "Delvig Company 4",
+     "from_item": "lightAmmo",
+     "from_prod": 12,
+     "to": "Delvig Company 2",
+     "to_item": "cookedFish",
+     "to_prod": 38,
+     "gain": 1.56
+    },
+    {
+     "manager": "LuqueGua",
+     "pct": 2,
+     "from": "Delvig Company 2",
+     "from_item": "cookedFish",
+     "from_prod": 38,
+     "to": "Delvig Company 4",
+     "to_item": "lightAmmo",
+     "to_prod": 12,
+     "gain": -0.31
+    }
+   ]
+  },
+  {
+   "owner": "TheLastGuardian",
+   "owner_id": "6910aeb8662e1b30159d2f73",
+   "factories": 8,
+   "managers": 6,
+   "now": 9.27,
+   "best": 10.41,
+   "gain": 1.12,
+   "moves": [
+    {
+     "manager": "Yugurtha",
+     "pct": 12,
+     "from": "LevBeton Ind.",
+     "from_item": "steel",
+     "from_prod": 23,
+     "to": "My new company",
+     "to_item": "lightAmmo",
+     "to_prod": 31,
+     "gain": 0.69
+    },
+    {
+     "manager": "DeYDeliveryDz",
+     "pct": 8,
+     "from": "Galych mine",
+     "from_item": "iron",
+     "from_prod": 41,
+     "to": "Gorodok mine",
+     "to_item": "iron",
+     "to_prod": 33,
+     "gain": -0.35
+    },
+    {
+     "manager": "Abbas_313",
+     "pct": 14,
+     "from": "Gorodok mine",
+     "from_item": "iron",
+     "from_prod": 33,
+     "to": "Galych mine",
+     "to_item": "iron",
+     "to_prod": 41,
+     "gain": 0.61
+    },
+    {
+     "manager": "TwoiBoch",
+     "pct": 4,
+     "from": "Lutsk metal zavod",
+     "from_item": "fish",
+     "from_prod": 34,
+     "to": "Sokillnyky mine",
+     "to_item": "cookedFish",
+     "to_prod": 30,
+     "gain": -0.08
+    },
+    {
+     "manager": "DJASSEM_DZ",
+     "pct": 12,
+     "from": "Sokillnyky mine",
+     "from_item": "cookedFish",
+     "from_prod": 30,
+     "to": "Lutsk metal zavod",
+     "to_item": "fish",
+     "to_prod": 34,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "owner": "Lost_Refugee",
+   "owner_id": "69adb758b65de77f4d63c4de",
+   "factories": 8,
+   "managers": 4,
+   "now": 4.96,
+   "best": 6.07,
+   "gain": 1.12,
+   "moves": [
+    {
+     "manager": "DOOMSDAY",
+     "pct": 22,
+     "from": "Red Karasi Inc.",
+     "from_item": "cookedFish",
+     "from_prod": 18,
+     "to": "Sweet Lead",
+     "to_item": "fish",
+     "to_prod": 30,
+     "gain": 1.54
+    },
+    {
+     "manager": "sumloli",
+     "pct": 6,
+     "from": "Sweet Lead",
+     "from_item": "fish",
+     "from_prod": 30,
+     "to": "Red Karasi Inc.",
+     "to_item": "cookedFish",
+     "to_prod": 18,
+     "gain": -0.42
+    }
+   ]
+  },
+  {
+   "owner": "SummuS",
+   "owner_id": "69d6d865f7cc0387ad2bc333",
+   "factories": 12,
+   "managers": 6,
+   "now": 8.06,
+   "best": 9.2,
+   "gain": 1.12,
+   "moves": [
+    {
+     "manager": "TomBarrack",
+     "pct": 6,
+     "from": "Dark Alloy",
+     "from_item": "steel",
+     "from_prod": 29,
+     "to": "Rust Unlimited",
+     "to_item": "iron",
+     "to_prod": 23,
+     "gain": -0.28
+    },
+    {
+     "manager": "Yser_ghost",
+     "pct": 2,
+     "from": "Dark Alloy 2",
+     "from_item": "steel",
+     "from_prod": 25,
+     "to": "Rust Unlimited 3",
+     "to_item": "iron",
+     "to_prod": 19,
+     "gain": -0.09
+    },
+    {
+     "manager": "TheSurpriseMagician",
+     "pct": 22,
+     "from": "Rust Unlimited",
+     "from_item": "iron",
+     "from_prod": 23,
+     "to": "Dark Alloy",
+     "to_item": "steel",
+     "to_prod": 29,
+     "gain": 1.03
+    },
+    {
+     "manager": "Blight_Fox",
+     "pct": 22,
+     "from": "Rust Unlimited 2",
+     "from_item": "iron",
+     "from_prod": 25,
+     "to": "Dark Alloy 2",
+     "to_item": "steel",
+     "to_prod": 25,
+     "gain": 0.27
+    },
+    {
+     "manager": "SandwitchT3mya",
+     "pct": 6,
+     "from": "Rust Unlimited 3",
+     "from_item": "iron",
+     "from_prod": 19,
+     "to": "Rust Unlimited 2",
+     "to_item": "iron",
+     "to_prod": 25,
+     "gain": 0.2
+    }
+   ]
+  },
+  {
+   "owner": "ibohonos",
+   "owner_id": "69ac03c2216038ca2343683c",
+   "factories": 11,
+   "managers": 2,
+   "now": 1.93,
+   "best": 3.05,
+   "gain": 1.06,
+   "moves": [
+    {
+     "manager": "10000IMMORTALS",
+     "pct": 10,
+     "from": "iSteik",
+     "from_item": "cookedFish",
+     "from_prod": 15,
+     "to": "iHudoba",
+     "to_item": "fish",
+     "to_prod": 33,
+     "gain": 1.06
+    }
+   ]
+  },
+  {
+   "owner": "PeRoUA",
+   "owner_id": "69abd8dfdc91396f01a62185",
+   "factories": 14,
+   "managers": 4,
+   "now": 8.29,
+   "best": 9.34,
+   "gain": 1.05,
+   "moves": [
+    {
+     "manager": "tiwer123",
+     "pct": 6,
+     "from": "Steel 2",
+     "from_item": "steel",
+     "from_prod": 37,
+     "to": "Iron 4",
+     "to_item": "lead",
+     "to_prod": 46,
+     "gain": 0.38
+    },
+    {
+     "manager": "GeF",
+     "pct": 10,
+     "from": "Iron 8",
+     "from_item": "lead",
+     "from_prod": 36,
+     "to": "Iron 6",
+     "to_item": "lead",
+     "to_prod": 47,
+     "gain": 0.68
+    }
+   ]
+  },
+  {
+   "owner": "GANBOY",
+   "owner_id": "6aa309f8a37890faa2c65d66",
+   "factories": 7,
+   "managers": 3,
+   "now": 5.61,
+   "best": 6.64,
+   "gain": 1.03,
+   "moves": [
+    {
+     "manager": "IIIYXEP",
+     "pct": 10,
+     "from": "333 inc",
+     "from_item": "iron",
+     "from_prod": 41,
+     "to": "VVV inc",
+     "to_item": "limestone",
+     "to_prod": 28,
+     "gain": -0.47
+    },
+    {
+     "manager": "Ghettolocke",
+     "pct": 18,
+     "from": "BBB inc",
+     "from_item": "concrete",
+     "from_prod": 24,
+     "to": "333 inc",
+     "to_item": "iron",
+     "to_prod": 41,
+     "gain": 1.68
+    },
+    {
+     "manager": "Stefix",
+     "pct": 6,
+     "from": "VVV inc",
+     "from_item": "limestone",
+     "from_prod": 28,
+     "to": "333-v2",
+     "to_item": "iron",
+     "to_prod": 27,
+     "gain": -0.17
+    }
+   ]
+  },
+  {
+   "owner": "JosephineJackson",
+   "owner_id": "69ae9bba44d8293440167022",
+   "factories": 9,
+   "managers": 1,
+   "now": 3.65,
+   "best": 4.51,
+   "gain": 0.86,
+   "moves": [
+    {
+     "manager": "TyronNIKO",
+     "pct": 22,
+     "from": "ia ia nyarlathotep",
+     "from_item": "steel",
+     "from_prod": 28,
+     "to": "ia ia dagon",
+     "to_item": "concrete",
+     "to_prod": 38,
+     "gain": 0.86
+    }
+   ]
+  },
+  {
+   "owner": "Ruwinah",
+   "owner_id": "69e74da35c9d66749025d90d",
+   "factories": 7,
+   "managers": 4,
+   "now": 6.13,
+   "best": 7.01,
+   "gain": 0.84,
+   "moves": [
+    {
+     "manager": "FORTRESS",
+     "pct": 14,
+     "from": "Ruwi5",
+     "from_item": "lead",
+     "from_prod": 27,
+     "to": "Ruwi1",
+     "to_item": "wood",
+     "to_prod": 39,
+     "gain": 0.84
+    }
+   ]
+  },
+  {
+   "owner": "Weeqee",
+   "owner_id": "69d260b6ad39bf3ce4651e05",
+   "factories": 10,
+   "managers": 3,
+   "now": 3.77,
+   "best": 4.55,
+   "gain": 0.78,
+   "moves": [
+    {
+     "manager": "Abr1kosik",
+     "pct": 18,
+     "from": "Rock Solid Bros",
+     "from_item": "iron",
+     "from_prod": 28,
+     "to": "My new compa",
+     "to_item": "steel",
+     "to_prod": 33,
+     "gain": 0.78
+    }
+   ]
+  },
+  {
+   "owner": "SerBer",
+   "owner_id": "69ac02755f0eac1a1e11f500",
+   "factories": 12,
+   "managers": 2,
+   "now": 1.41,
+   "best": 2.14,
+   "gain": 0.71,
+   "moves": [
+    {
+     "manager": "Saltovka",
+     "pct": 6,
+     "from": "Zingara Ltd.",
+     "from_item": "steel",
+     "from_prod": 36,
+     "to": "Boogie T Ltd.",
+     "to_item": "lead",
+     "to_prod": 43,
+     "gain": 0.3
+    },
+    {
+     "manager": "Rocky420",
+     "pct": 2,
+     "from": "INZO Ltd.",
+     "from_item": "iron",
+     "from_prod": 12,
+     "to": "Cardinal EDM Ltd.",
+     "to_item": "lightAmmo",
+     "to_prod": 43,
+     "gain": 0.41
+    }
+   ]
+  },
+  {
+   "owner": "YouShallBeMine",
+   "owner_id": "69ac04bda68a26c638dfa73f",
+   "factories": 12,
+   "managers": 1,
+   "now": 1.21,
+   "best": 1.92,
+   "gain": 0.7,
+   "moves": [
+    {
+     "manager": "Aqua-",
+     "pct": 6,
+     "from": "ZAZ",
+     "from_item": "lead",
+     "from_prod": 33,
+     "to": "StalPromMash",
+     "to_item": "steel",
+     "to_prod": 54,
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "owner": "KaktysD",
+   "owner_id": "69e76583120ca003b218f1a2",
+   "factories": 12,
+   "managers": 3,
+   "now": 3.22,
+   "best": 3.9,
+   "gain": 0.68,
+   "moves": [
+    {
+     "manager": "YaroslavOsmomysl",
+     "pct": 6,
+     "from": "Kaktys01com",
+     "from_item": "concrete",
+     "from_prod": 12,
+     "to": "Kaktys08com",
+     "to_item": "lead",
+     "to_prod": 29,
+     "gain": 0.68
+    }
+   ]
+  },
+  {
+   "owner": "LarryNOS",
+   "owner_id": "6a2fb4d49bf84f5e4246bb1b",
+   "factories": 5,
+   "managers": 3,
+   "now": 2.81,
+   "best": 3.53,
+   "gain": 0.62,
+   "moves": [
+    {
+     "manager": "StMarley420",
+     "pct": 4,
+     "from": "4ornomorka",
+     "from_item": "paper",
+     "from_prod": 20,
+     "to": "N9UZNUB9",
+     "to_item": "lightAmmo",
+     "to_prod": 44,
+     "gain": 0.62
+    }
+   ]
+  },
+  {
+   "owner": "poisonous",
+   "owner_id": "69aff96e445e36e405b37754",
+   "factories": 10,
+   "managers": 3,
+   "now": 7.47,
+   "best": 8.13,
+   "gain": 0.57,
+   "moves": [
+    {
+     "manager": "user_16WDDL",
+     "pct": 10,
+     "from": "Name",
+     "from_item": "wood",
+     "from_prod": 46,
+     "to": "Your company name",
+     "to_item": "paper",
+     "to_prod": 35,
+     "gain": -0.57
+    },
+    {
+     "manager": "_linux_",
+     "pct": 20,
+     "from": "Your company name",
+     "from_item": "paper",
+     "from_prod": 35,
+     "to": "Name",
+     "to_item": "wood",
+     "to_prod": 46,
+     "gain": 1.15
+    }
+   ]
+  },
+  {
+   "owner": "Modwyn",
+   "owner_id": "6ad23086068836e98f81ca9b",
+   "factories": 10,
+   "managers": 1,
+   "now": 1.17,
+   "best": 1.72,
+   "gain": 0.55,
+   "moves": [
+    {
+     "manager": "user_garbuz",
+     "pct": 6,
+     "from": "Steel United LTD",
+     "from_item": "steel",
+     "from_prod": 33,
+     "to": "Fish United LTD",
+     "to_item": "fish",
+     "to_prod": 48,
+     "gain": 0.55
+    }
+   ]
+  },
+  {
+   "owner": "Songbird",
+   "owner_id": "697b350f75e83770b29a7f47",
+   "factories": 13,
+   "managers": 4,
+   "now": 4.69,
+   "best": 5.19,
+   "gain": 0.51,
+   "moves": [
+    {
+     "manager": "Son1X",
+     "pct": 6,
+     "from": "METINVEST.XII CO-OP",
+     "from_item": "cookedFish",
+     "from_prod": 27,
+     "to": "METINVEST.IV STEEL",
+     "to_item": "steel",
+     "to_prod": 42,
+     "gain": 0.51
+    }
+   ]
+  },
+  {
+   "owner": "m05ka",
+   "owner_id": "69abd9e944ea555261339215",
+   "factories": 8,
+   "managers": 4,
+   "now": 2.57,
+   "best": 3.14,
+   "gain": 0.51,
+   "moves": [
+    {
+     "manager": "Needflmar",
+     "pct": 8,
+     "from": "STAL2",
+     "from_item": "lead",
+     "from_prod": 17,
+     "to": "ZERNO",
+     "to_item": "lightAmmo",
+     "to_prod": 37,
+     "gain": 1.02
+    },
+    {
+     "manager": "flx",
+     "pct": 4,
+     "from": "ZERNO",
+     "from_item": "lightAmmo",
+     "from_prod": 37,
+     "to": "STAL2",
+     "to_item": "lead",
+     "to_prod": 17,
+     "gain": -0.51
+    }
+   ]
+  },
+  {
+   "owner": "SpellNeoN",
+   "owner_id": "69f1174571d57a8f819618ff",
+   "factories": 13,
+   "managers": 13,
+   "now": 19.41,
+   "best": 19.98,
+   "gain": 0.51,
+   "moves": [
+    {
+     "manager": "Elbou",
+     "pct": 2,
+     "from": "Stal",
+     "from_item": "steel",
+     "from_prod": 21,
+     "to": "Stal 5",
+     "to_item": "steel",
+     "to_prod": 14,
+     "gain": -0.08
+    },
+    {
+     "manager": "Medo_Morocco",
+     "pct": 10,
+     "from": "Stal 3",
+     "from_item": "steel",
+     "from_prod": 31,
+     "to": "Stal 7",
+     "to_item": "steel",
+     "to_prod": 26,
+     "gain": -0.3
+    },
+    {
+     "manager": "Mahfoud02",
+     "pct": 8,
+     "from": "Stal 5",
+     "from_item": "steel",
+     "from_prod": 14,
+     "to": "Stal",
+     "to_item": "steel",
+     "to_prod": 21,
+     "gain": 0.33
+    },
+    {
+     "manager": "Strongbannana",
+     "pct": 14,
+     "from": "Stal 7",
+     "from_item": "steel",
+     "from_prod": 26,
+     "to": "Stal 3",
+     "to_item": "steel",
+     "to_prod": 31,
+     "gain": 0.41
+    },
+    {
+     "manager": "The_Punisher_",
+     "pct": 6,
+     "from": "Stal 9",
+     "from_item": "steel",
+     "from_prod": 23,
+     "to": "Stal 13",
+     "to_item": "steel",
+     "to_prod": 17,
+     "gain": -0.21
+    },
+    {
+     "manager": "Mimi94",
+     "pct": 10,
+     "from": "Stal 13",
+     "from_item": "steel",
+     "from_prod": 17,
+     "to": "Stal 9",
+     "to_item": "steel",
+     "to_prod": 23,
+     "gain": 0.36
+    }
+   ]
+  },
+  {
+   "owner": "r1m",
+   "owner_id": "6a88207df7d15f8d69fc1eff",
+   "factories": 9,
+   "managers": 1,
+   "now": 1.29,
+   "best": 1.79,
+   "gain": 0.5,
+   "moves": [
+    {
+     "manager": "M1ph",
+     "pct": 6,
+     "from": "fish_1",
+     "from_item": "paper",
+     "from_prod": 36,
+     "to": "fish_2",
+     "to_item": "paper",
+     "to_prod": 50,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "owner": "oleh",
+   "owner_id": "69da5af035c6c6a0c0002a9f",
+   "factories": 11,
+   "managers": 7,
+   "now": 8.76,
+   "best": 9.24,
+   "gain": 0.48,
+   "moves": [
+    {
+     "manager": "Caiin",
+     "pct": 10,
+     "from": "fish",
+     "from_item": "fish",
+     "from_prod": 23,
+     "to": "Fifth",
+     "to_item": "iron",
+     "to_prod": 13,
+     "gain": -0.67
+    },
+    {
+     "manager": "Angelpy",
+     "pct": 12,
+     "from": "Fifth",
+     "from_item": "iron",
+     "from_prod": 13,
+     "to": "fish",
+     "to_item": "fish",
+     "to_prod": 23,
+     "gain": 0.8
+    },
+    {
+     "manager": "imaade_fat",
+     "pct": 10,
+     "from": "Steel 2",
+     "from_item": "steel",
+     "from_prod": 25,
+     "to": "ammo",
+     "to_item": "lightAmmo",
+     "to_prod": 19,
+     "gain": -0.29
+    },
+    {
+     "manager": "HB_SEER",
+     "pct": 22,
+     "from": "ammo",
+     "from_item": "lightAmmo",
+     "from_prod": 19,
+     "to": "Steel 2",
+     "to_item": "steel",
+     "to_prod": 25,
+     "gain": 0.64
+    }
+   ]
+  },
+  {
+   "owner": "M1ph",
+   "owner_id": "69aae9881f0663a58d045949",
+   "factories": 12,
+   "managers": 1,
+   "now": 0.78,
+   "best": 1.24,
+   "gain": 0.46,
+   "moves": [
+    {
+     "manager": "r1m",
+     "pct": 6,
+     "from": "M Iron 1",
+     "from_item": "iron",
+     "from_prod": 24,
+     "to": "M Steel",
+     "to_item": "iron",
+     "to_prod": 38,
+     "gain": 0.46
+    }
+   ]
+  },
+  {
+   "owner": "Dr_Acula_UA",
+   "owner_id": "69aeef82cbf2b5c108174578",
+   "factories": 10,
+   "managers": 4,
+   "now": 3.13,
+   "best": 3.64,
+   "gain": 0.46,
+   "moves": [
+    {
+     "manager": "FranzKafka",
+     "pct": 12,
+     "from": "Company N4",
+     "from_item": "iron",
+     "from_prod": 14,
+     "to": "Company N2",
+     "to_item": "cookedFish",
+     "to_prod": 25,
+     "gain": 0.91
+    },
+    {
+     "manager": "ISOF-IQ",
+     "pct": 6,
+     "from": "Company N2",
+     "from_item": "cookedFish",
+     "from_prod": 25,
+     "to": "Company N4",
+     "to_item": "iron",
+     "to_prod": 14,
+     "gain": -0.46
+    }
+   ]
+  },
+  {
+   "owner": "Daniil",
+   "owner_id": "690cec18fa2a3c7c379d83bc",
+   "factories": 13,
+   "managers": 1,
+   "now": 2.28,
+   "best": 2.7,
+   "gain": 0.42,
+   "moves": [
+    {
+     "manager": "m05ka",
+     "pct": 12,
+     "from": "LeadSource",
+     "from_item": "lead",
+     "from_prod": 31,
+     "to": "Steel Grand",
+     "to_item": "steel",
+     "to_prod": 38,
+     "gain": 0.42
+    }
+   ]
+  },
+  {
+   "owner": "HURRICANE",
+   "owner_id": "68f9b454d8ac3098dfedb62e",
+   "factories": 13,
+   "managers": 5,
+   "now": 7.39,
+   "best": 7.85,
+   "gain": 0.41,
+   "moves": [
+    {
+     "manager": "reil",
+     "pct": 6,
+     "from": "2",
+     "from_item": "iron",
+     "from_prod": 38,
+     "to": "4",
+     "to_item": "cookedFish",
+     "to_prod": 41,
+     "gain": 0.26
+    },
+    {
+     "manager": "hddq",
+     "pct": 2,
+     "from": "4",
+     "from_item": "cookedFish",
+     "from_prod": 41,
+     "to": "2",
+     "to_item": "iron",
+     "to_prod": 38,
+     "gain": -0.09
+    },
+    {
+     "manager": "zenco",
+     "pct": 8,
+     "from": "10",
+     "from_item": "iron",
+     "from_prod": 39,
+     "to": "12",
+     "to_item": "iron",
+     "to_prod": 61,
+     "gain": 0.96
+    },
+    {
+     "manager": "CityNIGHT",
+     "pct": 6,
+     "from": "12",
+     "from_item": "iron",
+     "from_prod": 61,
+     "to": "10",
+     "to_item": "iron",
+     "to_prod": 39,
+     "gain": -0.72
+    }
+   ]
+  },
+  {
+   "owner": "Torpin",
+   "owner_id": "69ac16f34442e986df205589",
+   "factories": 13,
+   "managers": 1,
+   "now": 1.39,
+   "best": 1.75,
+   "gain": 0.36,
+   "moves": [
+    {
+     "manager": "DonDrakon",
+     "pct": 6,
+     "from": "Bton",
+     "from_item": "concrete",
+     "from_prod": 43,
+     "to": "Prestigious Endeavor",
+     "to_item": "cookedFish",
+     "to_prod": 48,
+     "gain": 0.36
+    }
+   ]
+  },
+  {
+   "owner": "Saltovka",
+   "owner_id": "69b3f6587972e334e341fa49",
+   "factories": 10,
+   "managers": 2,
+   "now": 3.46,
+   "best": 3.81,
+   "gain": 0.33,
+   "moves": [
+    {
+     "manager": "Bj_a122",
+     "pct": 14,
+     "from": "xtz.ua",
+     "from_item": "steel",
+     "from_prod": 24,
+     "to": "Agrotrade.ua",
+     "to_item": "lead",
+     "to_prod": 27,
+     "gain": 0.33
+    }
+   ]
+  },
+  {
+   "owner": "LHPixel",
+   "owner_id": "6a3412a6280cdc5163b9019d",
+   "factories": 12,
+   "managers": 1,
+   "now": 3.28,
+   "best": 3.61,
+   "gain": 0.33,
+   "moves": [
+    {
+     "manager": "IDKWhatNameToPick",
+     "pct": 22,
+     "from": "Listochok",
+     "from_item": "coca",
+     "from_prod": 25,
+     "to": "Cocaine Shark",
+     "to_item": "cocain",
+     "to_prod": 37,
+     "gain": 0.33
+    }
+   ]
+  },
+  {
+   "owner": "Meow4Glory",
+   "owner_id": "697b9c4b9ca8338d835cdbf6",
+   "factories": 5,
+   "managers": 3,
+   "now": 5.27,
+   "best": 5.69,
+   "gain": 0.3,
+   "moves": [
+    {
+     "manager": "ut3usw",
+     "pct": 20,
+     "from": "BulletIn",
+     "from_item": "lightAmmo",
+     "from_prod": 26,
+     "to": "Nice inc",
+     "to_item": "steel",
+     "to_prod": 30,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "owner": "Luc1fer",
+   "owner_id": "69ac307162639a4c2ec5a0a5",
+   "factories": 10,
+   "managers": 2,
+   "now": 3.57,
+   "best": 3.87,
+   "gain": 0.3,
+   "moves": [
+    {
+     "manager": "ANUBIS0",
+     "pct": 6,
+     "from": "fish steak",
+     "from_item": "cookedFish",
+     "from_prod": 27,
+     "to": "For bullet",
+     "to_item": "lead",
+     "to_prod": 35,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "owner": "TurtleUnit",
+   "owner_id": "69ac9210616e1a925330605b",
+   "factories": 12,
+   "managers": 1,
+   "now": 1.31,
+   "best": 1.56,
+   "gain": 0.25,
+   "moves": [
+    {
+     "manager": "MadKing",
+     "pct": 6,
+     "from": "Limestone 2",
+     "from_item": "cookedFish",
+     "from_prod": 36,
+     "to": "would be",
+     "to_item": "steel",
+     "to_prod": 44,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "owner": "Aqua-",
+   "owner_id": "6a4eb3cd6cbc7c81481c986f",
+   "factories": 12,
+   "managers": 1,
+   "now": 1.58,
+   "best": 1.8,
+   "gain": 0.23,
+   "moves": [
+    {
+     "manager": "YouShallBeMine",
+     "pct": 6,
+     "from": "Saudi Binladin Group",
+     "from_item": "lightAmmo",
+     "from_prod": 42,
+     "to": "Intergal Bud",
+     "to_item": "limestone",
+     "to_prod": 48,
+     "gain": 0.23
+    }
+   ]
+  },
+  {
+   "owner": "peace_tato",
+   "owner_id": "6ad24535e6b34072745d1297",
+   "factories": 6,
+   "managers": 1,
+   "now": 2.06,
+   "best": 2.21,
+   "gain": 0.15,
+   "moves": [
+    {
+     "manager": "SindreyUA",
+     "pct": 14,
+     "from": "PEWPEWPUW",
+     "from_item": "lead",
+     "from_prod": 24,
+     "to": "Rybni karpaty",
+     "to_item": "cookedFish",
+     "to_prod": 26,
+     "gain": 0.15
+    }
+   ]
+  },
+  {
+   "owner": "StReamX",
+   "owner_id": "69ab5170e9991777908b8383",
+   "factories": 5,
+   "managers": 2,
+   "now": 2.52,
+   "best": 2.66,
+   "gain": 0.14,
+   "moves": [
+    {
+     "manager": "THEREALLOL11",
+     "pct": 4,
+     "from": "StCo Food",
+     "from_item": "cookedFish",
+     "from_prod": 21,
+     "to": "StCo Iron",
+     "to_item": "iron",
+     "to_prod": 30,
+     "gain": 0.14
+    }
+   ]
+  },
+  {
+   "owner": "P1_Sun",
+   "owner_id": "69abfc77dc91396f01da51c4",
+   "factories": 12,
+   "managers": 1,
+   "now": 0.97,
+   "best": 1.11,
+   "gain": 0.14,
+   "moves": [
+    {
+     "manager": "Ismail_AhmadKanabawi",
+     "pct": 10,
+     "from": "P1_Sun Power",
+     "from_item": "cookedFish",
+     "from_prod": 16,
+     "to": "P1_Sun Vapno_3",
+     "to_item": "cocain",
+     "to_prod": 25,
+     "gain": 0.14
+    }
+   ]
+  },
+  {
+   "owner": "Vixen",
+   "owner_id": "68408081fb821d5f962bf207",
+   "factories": 12,
+   "managers": 1,
+   "now": 6.77,
+   "best": 6.77,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "SvK",
+   "owner_id": "697b32ea65279cff33064300",
+   "factories": 10,
+   "managers": 1,
+   "now": 2.39,
+   "best": 2.39,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "Rowdy",
+   "owner_id": "697e69d94fe43895c84b9f60",
+   "factories": 12,
+   "managers": 1,
+   "now": 1.47,
+   "best": 1.47,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "Remark",
+   "owner_id": "697f13c12094e5aa47c1c941",
+   "factories": 13,
+   "managers": 3,
+   "now": 2.25,
+   "best": 2.3,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "Raido",
+   "owner_id": "69ab37e59db4eee6815d8c93",
+   "factories": 12,
+   "managers": 1,
+   "now": 1.31,
+   "best": 1.33,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "vjw",
+   "owner_id": "69abd454121f6bfdfa31ec87",
+   "factories": 8,
+   "managers": 2,
+   "now": 1.21,
+   "best": 1.24,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "drahmin",
+   "owner_id": "69ac26b2a626142a4a16b62b",
+   "factories": 10,
+   "managers": 2,
+   "now": 6.78,
+   "best": 6.78,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "PenPen",
+   "owner_id": "69ae39734e7dee1e1f4f60f6",
+   "factories": 10,
+   "managers": 1,
+   "now": 4.03,
+   "best": 4.03,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "yob_ua",
+   "owner_id": "69aea505965d2ea761b8cf5d",
+   "factories": 10,
+   "managers": 3,
+   "now": 6.47,
+   "best": 6.52,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "HB_SEER",
+   "owner_id": "69afedc9a403356a8a54d4ac",
+   "factories": 13,
+   "managers": 1,
+   "now": 3.55,
+   "best": 3.55,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "Shkarpetok",
+   "owner_id": "69d63c67f144f70a4790e16a",
+   "factories": 13,
+   "managers": 1,
+   "now": 3.55,
+   "best": 3.55,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "PROZORIY",
+   "owner_id": "6a36de29c247f9ba8d674a26",
+   "factories": 6,
+   "managers": 4,
+   "now": 4.85,
+   "best": 4.85,
+   "gain": 0.0,
+   "moves": []
+  },
+  {
+   "owner": "ANKER",
+   "owner_id": "6a42b0e49f6f1349b5f787ce",
+   "factories": 9,
+   "managers": 1,
+   "now": 1.1,
+   "best": 1.17,
+   "gain": 0.0,
+   "moves": []
+  }
+ ]
+}

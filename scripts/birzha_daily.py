@@ -145,6 +145,10 @@ def main():
         if i % 25 == 0:
             print(f"  {i}/{len(owners)} громадян, фабрик {n_comp}, менеджерів {len(posts)}, вакансій {len(offers)}, {time.time() - t0:.0f} с", flush=True)
 
+    # Локальна копія всіх посад: хто де менеджер (для ручних перевірок).
+    out = Path(__file__).resolve().parents[2] / "scans" / "managers" / f"posts_{day}.json"
+    out.write_text(json.dumps(posts, ensure_ascii=False, indent=1), encoding="utf-8")
+
     ua_m = [p for p in posts if p["manager"] in ua]
     fo_m = [p for p in posts if p["manager"] not in ua]
     data = {

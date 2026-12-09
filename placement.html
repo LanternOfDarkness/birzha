@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Розстановка менеджерів — Національна біржа праці</title>
+<meta name="description" content="Чи стоять менеджери на найкращих фабриках своїх власників і скільки дає правильна перестановка.">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/logo-512.png" alt="">
+      <span>Національна<br>біржа праці</span>
+    </a>
+    <nav>
+      <a class="hide-sm" href="./#now">Україна зараз</a>
+      <a class="hide-sm" href="./#vacancies">Вакансії</a>
+      <a href="register.html">Реєстрація</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="block">
+    <div class="wrap">
+      <h1 class="page-title">Розстановка менеджерів</h1>
+      <p>Менеджер додає до виробітку працівників фабрики +2% за кожен рівень, до +22%. Тож він дає найбільше на фабриці з найсильнішими працівниками і найдорожчим товаром. Тут перевірено кожного громадянина України, у якого вже працює менеджер: чи стоїть менеджер на найкращій фабриці власника і скільки дасть перестановка.</p>
+      <div class="stats four">
+        <div class="stat"><b id="s-gain">–</b><span>монет на день дасть перестановка всім разом</span></div>
+        <div class="stat"><b id="s-fix">–</b><span>власників тримають менеджера не на найкращій фабриці</span></div>
+        <div class="stat"><b id="s-moves">–</b><span>менеджерів варто перевести на іншу фабрику</span></div>
+        <div class="stat"><b id="s-now">–</b><span>монет на день дають менеджери зараз</span></div>
+      </div>
+      <p class="note" id="s-note"></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Кому що переставити</h2>
+      <p>Найсильніший менеджер іде на найцінніший виробіток того ж власника: на вільну фабрику або обміном з іншим менеджером. Дрібні ходи, що дають менше +0,1 на день, пропускаємо. Зарплата менеджера не змінюється, змінюється лише фабрика.</p>
+      <div class="table-wrap">
+        <table class="moves">
+          <thead><tr><th>Власник</th><th>Менеджер</th><th>Зараз</th><th>Краще</th><th class="num">+ на день</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="5">Завантаження…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note" id="ok-note"></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Як рахуємо</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Виграш від менеджера</h3>
+          <p>Бонус менеджера × сума базового Prod працівників × 6 × цінність 1 pp товару. Бонус діє на базовий виробіток працівників. Двигун фабрики його не отримує.</p>
+        </div>
+        <div class="card">
+          <h3>Цінність 1 pp</h3>
+          <p>Ринкова ціна товару мінус куплені на ринку інгредієнти, поділені на очки виробництва. Ціни — з ринку гри на день розрахунку.</p>
+        </div>
+        <div class="card">
+          <h3>Звідки дані</h3>
+          <p>Хто де менеджер і з яким бонусом — з API гри. Prod працівників API не показує, його взято зі скану сторінок фабрик українців.</p>
+        </div>
+        <div class="card">
+          <h3>Що не враховано</h3>
+          <p>«Турботу» менеджера (+5 щастя одному працівнику), бо вона однакова на будь-якій фабриці. Менеджерів на фабриках, створених чи перейменованих після скану, лишаємо на місці.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Національна біржа праці</b><br>Ініціатива партії «Анімешна Солідарність» у WarEra.</div>
+    <div>Неофіційний ресурс гравців WarEra,<br>не пов'язаний із Державною службою зайнятості.</div>
+  </div>
+</footer>
+
+<script type="module" src="js/placement.js"></script>
+</body>
+</html>
