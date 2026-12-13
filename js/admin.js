@@ -69,6 +69,12 @@ async function loadDash() {
   if (w.length) {
     $("article").value = w[0].data.article ?? "";
     $("article-week").textContent = `Скан ${date(w[0].week_start)}.`;
+    const chart = w[0].data.chart;
+    $("article-chart").hidden = !chart;
+    if (chart) {
+      $("article-chart").querySelector("img").src = chart;
+      $("article-chart").querySelector("a").href = chart;
+    }
   }
 
   $("people").innerHTML = ppl.length ? ppl.map((p) => `
