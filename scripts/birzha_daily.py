@@ -114,13 +114,14 @@ def main():
     # Активність: заходили за 72 год; з них працювали за 48 год (у будь-кого, зокрема в себе).
     now = datetime.now(timezone.utc)
     hours = lambda s: (now - datetime.fromisoformat(s.replace("Z", "+00:00"))).total_seconds() / 3600 if s else 1e9
-    active = worked = 0
+    active = worked = lvl10 = 0
     lite = {}  # uid -> (нік, заходив за 72 год)
     for uid in (people[:limit] if limit else people):
         u = game("user.getUserLite", {"userId": uid})
         dates = u.get("dates") or {}
         on = hours(dates.get("lastConnectionAt")) <= 72
         lite[uid] = (u.get("username"), on)
+        lvl10 += ((u.get("leveling") or {}).get("level") or 0) >= 10  # з 10 рівня відкривається посада менеджера
         if on:
             active += 1
             worked += hours(dates.get("lastWorkAt")) <= 48
@@ -137,7 +138,7 @@ def main():
                 posts.append({"company": cid, "owner": m.get("employer") or uid, "manager": m["user"],
                               "wage": float(m.get("hourlyWage") or 0),
                               "value": int(round((m.get("productionBonusPercent") or 0) / 2)),
-                              "inactive": bool(m.get("isInactive"))})
+                              "inactive": bool(m.get("isInactive")), "ua": m["user"] in ua})
             else:
                 o = game("managerOffer.getByCompanyId", {"companyId": cid})
                 if o:
@@ -145,15 +146,17 @@ def main():
         if i % 25 == 0:
             print(f"  {i}/{len(owners)} громадян, фабрик {n_comp}, менеджерів {len(posts)}, вакансій {len(offers)}, {time.time() - t0:.0f} с", flush=True)
 
-    # Локальна копія всіх посад: хто де менеджер (для ручних перевірок).
-    out = Path(__file__).resolve().parents[2] / "scans" / "managers" / f"posts_{day}.json"
-    out.write_text(json.dumps(posts, ensure_ascii=False, indent=1), encoding="utf-8")
+    # Локальна копія всіх посад: хто де менеджер (для ручних перевірок і birzha_article.py).
+    # Тестовий прохід пише в *_test.json, щоб не затерти повний знімок дня.
+    scans = Path(__file__).resolve().parents[2] / "scans" / "managers"
+    sfx = "_test" if test else ""
+    (scans / f"posts_{day}{sfx}.json").write_text(json.dumps(posts, ensure_ascii=False, indent=1), encoding="utf-8")
 
     ua_m = [p for p in posts if p["manager"] in ua]
     fo_m = [p for p in posts if p["manager"] not in ua]
     data = {
         "citizens": len(people), "owners_scanned": len(owners), "companies": n_comp,
-        "active_citizens": active, "worked_48h": worked, "idle_48h": active - worked,
+        "active_citizens": active, "worked_48h": worked, "idle_48h": active - worked, "level10": lvl10,
         "managed": len(posts), "managed_ua": len(ua_m), "managed_foreign": len(fo_m),
         "inactive_managers": sum(p["inactive"] for p in posts),
         "pay_ua_per_day": round(sum(p["wage"] for p in ua_m) * 24, 1),
@@ -165,6 +168,21 @@ def main():
     rng = ws.get("allowedRange") or {}
     data.update({"wage_min": rng.get("min"), "wage_avg": rng.get("average"), "wage_max": rng.get("max"),
                  "wage_top": ws.get("topOffer")})
+    # Вакансії з назвами фабрик і власників (у базу йдуть нижче, локальна копія — для статті).
+    vac = []
+    for v in offers:
+        o, c = v["offer"], game("company.getById", {"companyId": v["company"]})
+        if v["owner"] not in lite:
+            u = game("user.getUserLite", {"userId": v["owner"]})
+            lite[v["owner"]] = (u.get("username"), hours((u.get("dates") or {}).get("lastConnectionAt")) <= 72)
+        name, on = lite[v["owner"]]
+        vac.append({"company_id": v["company"], "owner_id": v["owner"], "owner_name": name, "owner_active": on,
+                    "factory": c.get("name"), "item_code": c.get("itemCode"),
+                    "rate_mgmt": o.get("rateManagement") or 0, "max_wage": o.get("maxHourlyWage") or 0,
+                    "min_mgmt": o.get("minManagement"), "ua_only": o.get("citizenship") == UA,
+                    "posted_at": o.get("createdAt"), "seen": day})
+    (scans / f"vacancies_{day}{sfx}.json").write_text(json.dumps(vac, ensure_ascii=False, indent=1), encoding="utf-8")
+    (scans / f"country_{day}{sfx}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(data, ensure_ascii=False))
     if test:
         print("(--owners: тест, у базу нічого не записано)")
@@ -214,19 +232,7 @@ def main():
                                 "active_citizens", "worked_48h", "idle_48h",
                                 "vacancies", "wage_min", "wage_avg", "wage_max", "wage_top")}
     db("POST", "country_stats?on_conflict=day", {"day": day, **pub}, prefer="resolution=merge-duplicates")
-    # Вакансії: список повністю замінюємо свіжим.
-    vac = []
-    for v in offers:
-        o, c = v["offer"], game("company.getById", {"companyId": v["company"]})
-        if v["owner"] not in lite:
-            u = game("user.getUserLite", {"userId": v["owner"]})
-            lite[v["owner"]] = (u.get("username"), hours((u.get("dates") or {}).get("lastConnectionAt")) <= 72)
-        name, on = lite[v["owner"]]
-        vac.append({"company_id": v["company"], "owner_id": v["owner"], "owner_name": name, "owner_active": on,
-                    "factory": c.get("name"), "item_code": c.get("itemCode"),
-                    "rate_mgmt": o.get("rateManagement") or 0, "max_wage": o.get("maxHourlyWage") or 0,
-                    "min_mgmt": o.get("minManagement"), "ua_only": o.get("citizenship") == UA,
-                    "posted_at": o.get("createdAt"), "seen": day})
+    # Вакансії: список у базі повністю замінюємо свіжим.
     db("DELETE", "vacancies?company_id=not.is.null")
     if vac:
         db("POST", "vacancies", vac)
